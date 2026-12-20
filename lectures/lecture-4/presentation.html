@@ -1061,6 +1061,22 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .tg3 .tsheet{height:100%;min-height:0}
 .tg3 .tcolR .rule>b{font-size:17px!important;line-height:1.4}
 
+/* AVERAGEIF and friends: the formula with the role of every argument, as on the whiteboard */
+.fanno{display:flex;align-items:flex-start;justify-content:center;gap:2px;margin:8px 0 2px;padding:10px 12px 8px;background:#fff;border-radius:14px;box-shadow:0 2px 0 var(--line);font-family:Consolas,'SF Mono',Menlo,monospace;direction:ltr;flex-wrap:nowrap}
+.fanno .fa0{font-size:23px;font-weight:800;color:#1f2a44;line-height:30px}
+.fanno .fa{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:158px;transition:opacity .3s}
+.fanno .fa b{font-size:23px;line-height:30px;padding:0 4px;border-radius:7px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.fanno .fa em{font-style:normal;font-family:inherit;font-family:'Heebo','Assistant',Arial,sans-serif;font-size:14px;line-height:1.3;text-align:center;color:#2b3550;font-weight:600}
+.fanno .fa em i{display:block;font-style:normal;font-size:19px;line-height:14px;color:#111}
+.fanno .fa.dim{opacity:.35}.fanno .fa.on b{box-shadow:0 0 0 2.5px currentColor}
+.fnbx.brng.on,.fnbx.bavg.on{background:color-mix(in srgb,var(--bc) 15%,transparent)}
+.fnr span.ar:after{position:absolute;top:50%;margin-top:-13px;font-size:22px;line-height:26px;font-weight:900;color:#111;z-index:4}
+.fnr span.arl:after{content:'\2B05';left:32px}.fnr span.arr:after{content:'\27A1';right:32px}
+.sssay{font-size:19.5px!important}
+.fns .sssay{min-height:140px}
+.fbig{font-size:23px}
+.fanno .fa{min-width:118px;max-width:190px}
+
 </style>
 </head>
 <body>
@@ -2629,8 +2645,12 @@ function funStory(host,o){
     COUNTIF:'סופרת כמה תאים בטווח עומדים בתנאי.',AVERAGEIF:'מחשבת ממוצע רק לשורות שעומדות בתנאי.',SUMIF:'סוכמת רק את השורות שעומדות בתנאי.'}[n];
   const fcol=()=>{let k=0;return `<span class="fx">=${n}(${P.args.map((a,i)=>{const col=i===0?FN_COL.rng:(i===1&&crt?FN_COL.crit:FN_COL.avg);return (a.t==='rng'||a.t==='ref')?`<span style="color:${a.t==='ref'&&i===0?FN_COL.rng:col}">${esc(a.txt)}</span>`:`<span style="color:${FN_COL.crit}">${esc(a.txt)}</span>`;}).join(',')})</span>`;};
   const rngTxt=`<b class="ltr" style="color:${FN_COL.rng}">${esc(rng.txt)}</b>`;
+  const capOf=i=>{if(i===0){if(n==='AVERAGEIF'&&!avg)return 'הטווח שעליו בודקים את התנאי, ועליו גם מחשבים את הממוצע';if(n==='COUNTIF')return 'הטווח שעליו בודקים את התנאי';if(avg)return 'הטווח שעליו בודקים את התנאי';return 'הטווח שמחשבים עליו';}
+    if(i===1&&crt)return crt.t==='ref'?'הפניה לתא שכולל את הגדרת התנאי':'התנאי עצמו, בתוך מירכאות';if(i===2&&avg)return n==='SUMIF'?'הטווח שעליו מסכמים':'הטווח שעליו מחשבים את הממוצע';return '';};
+  const argCls=i=>i===0?'rng':(i===1&&crt?'crit':'avg');
+  const anno=`<div class="fanno" dir="ltr"><span class="fa0">=${n}(</span>${P.args.map((a,i)=>`<span class="fa ${argCls(i)}" data-k="${argCls(i)}"><b style="color:${i===0?FN_COL.rng:(i===1&&crt?FN_COL.crit:FN_COL.avg)}">${esc(a.txt)}</b><em dir="rtl">${capOf(i)?'<i>↑</i>'+capOf(i):''}</em></span>${i<P.args.length-1?'<span class="fa0">,</span>':''}`).join('')}<span class="fa0">)</span></div>`;
   const ST=[];
-  ST.push({t:'הנוסחה',say:`${at?'רושמים'+at+':':'הנוסחה:'} <span class="ltr fbig">${fcol()}</span><br>${nm} ${partsSay} `+(crt?`בסוגריים ${avg?'שלושה':'שני'} חלקים, מופרדים בפסיק: ${rngTxt} הטווח שבו בודקים, <b class="ltr" style="color:${FN_COL.crit}">${esc(crt.txt)}</b> התנאי`+(avg?`, ו-<b class="ltr" style="color:${FN_COL.avg}">${esc(avg.txt)}</b> הטווח שעליו מחשבים.`:'.')+(n==='AVERAGEIF'&&!avg?' אין חלק שלישי: הממוצע מחושב על אותו טווח שבו בודקים.':''):`בסוגריים הטווח: התא הראשון, נקודתיים, והתא האחרון.`)});
+  ST.push({t:'הנוסחה',say:`${at?'רושמים'+at+'. ':''}${crt?'':'<span class="ltr fbig">'+fcol()+'</span><br>'}${nm} ${partsSay} `+(crt?`בסוגריים ${avg?'שלושה':'שני'} חלקים, מופרדים בפסיק: ${rngTxt} הטווח שבו בודקים, <b class="ltr" style="color:${FN_COL.crit}">${esc(crt.txt)}</b> התנאי`+(avg?`, ו-<b class="ltr" style="color:${FN_COL.avg}">${esc(avg.txt)}</b> הטווח שעליו מחשבים.`:'.')+(n==='AVERAGEIF'&&!avg?' אין חלק שלישי: הממוצע מחושב על אותו טווח שבו בודקים.':''):`בסוגריים הטווח: התא הראשון, נקודתיים, והתא האחרון.`)});
   ST.push({t:'הטווח',say:`${rngTxt}: ${RC.length} תאים, מ-<span class="ltr">${A(RC[0].c,RC[0].r)}</span> ועד <span class="ltr">${A(RC[RC.length-1].c,RC[RC.length-1].r)}</span>. הנקודתיים פירושם ״עד״, כולל שני הקצוות. Excel עובר על כל התאים האלה, ורק עליהם.`,rng:1});
   if(crt)ST.push({t:'התנאי',say:crCell?`התנאי כתוב בתא העזר <b class="ltr" style="color:${FN_COL.crit}">${A(crCell.c,crCell.r)}</b>: <b class="ltr">${esc(crTxt)}</b>. Excel קורא אותו כך: <b>${esc(cr.say)}</b>.`+(/^[<>]/.test(crTxt)?' הסימן נמצא בתוך התא, לפני המספר.':(typeof vAt(crCell.c,crCell.r)==='number'?' בלי סימן לפני המספר, התנאי הוא ״שווה ל״ בלבד.':'')):`התנאי כתוב בתוך הנוסחה, במירכאות: <b class="ltr">${esc(crt.txt)}</b>. Excel קורא אותו כך: <b>${esc(cr.say)}</b>.`,rng:1,crit:1});
   ST.push({t:isCnt||isAgg?'מה נכנס':'בדיקה, תא אחרי תא',say:isCnt?`כל תא מקבל תווית: מספר, טקסט או ריק. ${nm} ${n==='COUNT'?'סופרת רק את המספרים':n==='COUNTA'?'סופרת את כל מה שאינו ריק':'סופרת רק את הריקים'}: ✓ נספר, ✗ לא נספר.`:isAgg?`רק תאים עם מספר נכנסים לחישוב (✓). טקסט ותאים ריקים מדולגים (✗)`+(n==='AVERAGE'?', ולכן הם גם לא נכנסים למכנה של הממוצע.':'.'):`Excel בודק כל תא בטווח מול התנאי ״${esc(cr.say)}״: ✓ עומד, ✗ לא עומד. ${hits.length} תאים עומדים בתנאי.`,rng:1,crit:!!crt,check:1});
@@ -2645,7 +2665,7 @@ function funStory(host,o){
     for(let ci=0;ci<nc;ci++){const c=C0+ci,x=rawAt(c,r),isH=ri===0&&o.hdr!==false&&typeof x==='string'&&x!=='';const num=typeof x==='number';
       g+=`<span class="${isH?'h':''}${num?' n':''}${x==='=""'?' es':''}" data-a="${A(c,r)}"${typeof x==='string'&&/^[<>]/.test(x)?' dir="ltr"':''} style="${typeof x==='string'&&/^[A-Za-z]/.test(x)&&!/^[<>=]/.test(x)?'justify-content:flex-end':''}">${esc(show(c,r))}<i class="bd"></i></span>`;}g+='</div>';}
   host.innerHTML=`<div class="ss fns"><div class="ssR"><div class="ssteps">${ST.map((s,i)=>`<button class="sst" data-i="${i}"><i>${i+1}</i>${s.t}</button>`).join('')}</div>
-    <div class="sssay"></div>
+    ${crt||avg?anno:''}<div class="sssay"></div>
     <div class="fnleg"><span style="--bc:${FN_COL.rng}">טווח הבדיקה</span>${crt?`<span style="--bc:${FN_COL.crit}">התנאי</span>`:''}${avg?`<span style="--bc:${FN_COL.avg}">טווח החישוב</span>`:''}<span class="ok">✓ נכנס</span><span class="no">✗ לא נכנס</span></div>
     <div class="ssnav"><button class="btn g ssprev">→ הקודם</button><button class="btn ssnext">הבא ←</button>${o.onTry?'<button class="btn o sstry">🧪 נסו בעצמכם ב-Excel</button>':''}</div></div>
     <div class="ssL"><div class="ssx"><div class="ssxt"><span class="d">● ● ●</span><b>${esc((o.file||'גיליון').replace(/\.xlsx$/,''))}</b><span></span></div>
@@ -2663,9 +2683,11 @@ function funStory(host,o){
   const go=k=>{cur=Math.max(0,Math.min(ST.length-1,k));const s=ST[cur];timers.forEach(clearTimeout);timers=[];
     qa('.sst').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('past',i<cur);});
     q('.sssay').innerHTML=s.say;bidiFix(q('.sssay'));
+    qa('.fanno .fa').forEach(e=>{const k=e.dataset.k,on=cur===0||s.res||(k==='rng'&&s.rng)||(k==='crit'&&s.crit&&cur>=2&&cur<4)||(k==='avg'&&s.avg);const only=cur===1?k==='rng':cur===2?k==='crit':cur===3?(k==='rng'||k==='crit'):cur===4?k==='avg':true;e.classList.toggle('on',on&&only);e.classList.toggle('dim',!(on&&only));});
     q('.brng').classList.toggle('on',!!s.rng);const bc=q('.bcrit');if(bc)bc.classList.toggle('on',!!s.crit);const ba=q('.bavg');if(ba)ba.classList.toggle('on',!!s.avg);const br=q('.bres');if(br)br.classList.toggle('on',!!s.res);
-    qa('.fng span').forEach(e=>{e.classList.remove('ok','no','av','best','pop');e.querySelector('.bd').textContent='';});
+    qa('.fng span').forEach(e=>{e.classList.remove('ok','no','av','best','pop','ar','arl','arr');e.querySelector('.bd').textContent='';});
     if(s.check)chk.forEach((x,i)=>{const run=()=>{const e=cellEl(x.c,x.r);if(!e)return;e.classList.add(x.ok?'ok':'no');e.querySelector('.bd').textContent=(x.ok?'✓':'✗')+(isCnt?' '+x.why:'');};if(cur===ST.indexOf(s)&&!s.avg&&!s.res)timers.push(setTimeout(run,180+i*170));else run();});
+    if(s.avg&&avg&&!s.res)chk.forEach((x,i)=>{if(!x.ok)return;const e=cellEl(x.c,x.r);if(e){e.classList.add('ar',avg.c1>rng.c1?'arl':'arr');}});
     if(s.avg)avgHits.forEach((p,i)=>{const run=()=>{const e=cellEl(p.c,p.r);if(e)e.classList.add('av');};if(!s.res)timers.push(setTimeout(run,250+i*220));else run();});
     if(s.res&&best){const e=cellEl(best.c,best.r);if(e)e.classList.add('best');}
     if(s.res&&atP){const e=cellEl(atP.c,atP.r);if(e){e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent=res:e.insertAdjacentText('afterbegin',res);e.classList.add('pop');}}
