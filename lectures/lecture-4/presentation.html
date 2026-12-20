@@ -1778,7 +1778,11 @@ class FSheet{
     if(s[0]==='='){if(stack.has(a))return new XErr('#CIRC','circ');stack.add(a);const v=this.evalF(s.slice(1),stack);stack.delete(a);return v;}
     return s;}
   effFm(a){const f=this.fm[a];if(f&&f.t&&f.t!=='gen')return f;const raw=this.cells[a];
-    if(typeof raw==='string'&&raw[0]==='='){const m=raw.match(/\$?[A-Z]{1,3}\$?\d+/);if(m&&!/\*|\//.test(raw)&&!/COUNT/i.test(raw)){const g=this.fm[m[0].replace(/\$/g,'')];if(g&&(g.t==='date'||g.t==='time'))return g;}}
+    /* a date or time format passes on only where Excel passes it: a reference, date plus or minus a number, or MIN/MAX/SUM/AVERAGE of dates */
+    if(typeof raw==='string'&&raw[0]==='='){const b=raw.slice(1).replace(/\$/g,'').toUpperCase();const dt=r=>{const g=this.fm[r];return g&&(g.t==='date'||g.t==='time')?g:null;};
+      const m=b.match(/^\s*(?:MIN|MAX|SUM|AVERAGE)\(([^()]*)\)\s*$/);
+      if(m){const r=m[1].match(/[A-Z]{1,3}\d+/);if(r&&dt(r[0]))return dt(r[0]);}
+      else if(!/[A-Z]+\s*\(|[*\/&<>="^%]/.test(b)){let net=0,g=null;(b.match(/-?\s*\(*\s*[A-Z]{1,3}\d+/g)||[]).forEach(t=>{const d=dt(t.match(/[A-Z]{1,3}\d+/)[0]);if(d){g=g||d;net+=t[0]==='-'?-1:1;}});if(g&&(g.t==='time'||net===1))return g;}}
     return f||{t:'gen'};}
   disp(a){const v=this.value(a);if(v instanceof XErr)return v.code==='#ERR'?'#NAME?':v.code==='#CIRC'?'0':v.code;if(v===null)return '';return fsFormat(v,this.effFm(a));}
   /* ---------- merges ---------- */
