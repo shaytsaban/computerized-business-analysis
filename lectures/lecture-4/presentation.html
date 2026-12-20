@@ -1335,7 +1335,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 
 <section class="slide dark" id="s-end" data-title="סיום ומשימות" data-part="c">
   <div style="display:flex;align-items:flex-end;gap:30px">
-    <div><div class="whisper">התוצאה שלכם בתרגול (ניסיון ראשון):</div><div class="score grn" id="endScore">0/17</div></div>
+    <div><div class="whisper">התוצאה שלכם בתרגול (ניסיון ראשון):</div><div class="score grn" id="endScore">0/25</div></div>
     <div class="whisper" id="endMsg" style="max-width:520px;padding-bottom:12px"></div>
   </div>
   <div class="todo">
@@ -2909,6 +2909,47 @@ const NOTES={
  's-method2':['השאלות מבחינות 2026ג (מועדים א, ב, ג), מהמיקוד ומהמחברת.','בכל שאלה עם טבלה: 🧪 גיליון חי בכתובות המקוריות, ובפתרון 🎬 הדגמה של כל נוסחה.']
 };
 
+
+/* exam-level checkpoints (cp = the slide it follows), modelled on the 2026ג exams */
+{const E='בסגנון מבחן 2026ג';
+const U1=fsQ('B',5,[['מוצר','קטגוריה','מחיר (₪)','כמות במלאי'],['מקלדת','ציוד',120,45],['עכבר','ציוד',60,130],['מסך','תצוגה',750,18],['מצלמה','ציוד',220,32],['רמקול','שמע',180,27],['אוזניות','שמע',150,64],['מקרן','תצוגה',2400,6]],[76,70,70,80]);
+const U2=fsQ('B',20,[['שם','ציון'],['תמר',80],['עומר',''],['נועם','חסר'],['יובל',0],['אגם',90],['אלה',70]],[80,70]);
+const U3=fsQ('B',50,[['שם העובד','ימי חופשה','הערות'],['דנה',12,''],['אבי','','מילואים'],['רועי','טרם דווח',''],['מירב',0,''],['שחר',7,'אושר'],['ליה','',''],['גיל',15,'']],[80,80,76]);
+const U4=fsQ('B',70,[['שם','מסלול','ציון','','תאי עזר:'],['נועה','שיווק',85,'','שיווק'],['איתי','ניהול',92,'','>=80'],['רוני','שיווק',70,'','ניהול'],['עידו','מימון',80],['שקד','שיווק',100],['טל','ניהול',64],['ים','מימון',77]],[70,70,60,24,80],{st:Object.assign(hdrSt('B',70,3),{'F70':{b:true},'F71:F73':{bg:'#fff2cc'}})});
+const EMPTY='לפניכם נתוני טבלת Excel. שימו לב: התאים הנראים ריקים בטבלה ריקים לחלוטין (לא הוקלד בהם דבר).';
+Q.push(
+{cp:'s-eff',tag:'סכום: הנוסחה היעילה',src:E,fs:U1,stem:'לפניכם נתוני טבלת Excel. בעמודה E מוצגת הכמות במלאי של כל מוצר. מבקשים מכם לחשב את סך הכמות במלאי של כלל המוצרים בטבלה. איזו מהנוסחאות הבאות מבצעת זאת בצורה הנכונה והחסכונית ביותר?',claims:[],
+ opts:['=SUM($E$6:$E$12)','=COUNT(E6:E12)','=E6+E7+E8+E9+E10+E11+E12','=SUM(E6:E12)','כל יתר האפשרויות שגויות'],ans:3,
+ fstory:[{label:'אפשרות ד',f:'=SUM(E6:E12)'},{label:'אפשרות ב',f:'=COUNT(E6:E12)'}],
+ solx:['ד נכונה: SUM על E6:E12 מחזירה 322.','א: אותה תוצאה, אבל עם $ מיותרים. הנוסחה לא נגררת.','ב: COUNT סופרת כמה תאים מכילים מספר (7), לא מסכמת.','ג: תוצאה נכונה, בחיבור ידני ארוך. זו לא הנוסחה היעילה.'],
+ goal:'בחירת הנוסחה הנכונה והחסכונית.',tip:'״חסכונית״: פונקציה מתאימה, טווח, בלי $ ובלי חיבור ידני.'},
+{cp:'s-eff',tag:'MAX, AVERAGE ו-COUNT',src:E,fs:U1,stem:'לפניכם נתוני טבלת Excel.',claims:['התוצאה של הנוסחה {{=MAX(D6:D12)}} תהיה 2400','התוצאה של הנוסחה {{=COUNT(B6:B12)}} תהיה 7','התוצאה של הנוסחה {{=AVERAGE(E6:E12)}} תהיה 46'],
+ chk:[{f:'=MAX(D6:D12)',v:2400},{f:'=COUNT(B6:B12)',v:7},{f:'=AVERAGE(E6:E12)',v:46}],ask:ST,opts:['טענה 1 בלבד','טענות 1 ו-2','טענות 1 ו-3','טענה 3 בלבד','כל הטענות נכונות'],ans:2,
+ sol:[['T','המחיר הגבוה בעמודה D הוא 2,400, של המקרן.'],['F','בעמודה B שמות מוצרים, כלומר טקסט. COUNT מחזירה 0. לספירת תאים לא ריקים: COUNTA.'],['T','322 חלקי 7 = 46.']],
+ goal:'פונקציה מתאימה לסוג הנתון.',tip:'לפני COUNT בודקים: האם בטווח יש מספרים?'},
+{cp:'s-eff',tag:'טקסט, ריק ואפס',src:E,fs:U2,stem:EMPTY,claims:['התוצאה של הנוסחה {{=AVERAGE(C21:C26)}} תהיה 40','התוצאה של הנוסחה {{=MIN(C21:C26)}} תהיה 0','התוצאה של הנוסחה {{=SUM(C21:C26)}} תהיה 240'],
+ chk:[{f:'=AVERAGE(C21:C26)',v:40},{f:'=MIN(C21:C26)',v:0},{f:'=SUM(C21:C26)',v:240}],ask:ST,opts:['טענות 2 ו-3','טענה 3 בלבד','טענות 1 ו-3','טענה 2 בלבד','כל הטענות נכונות'],ans:0,
+ sol:[['F','הממוצע מחושב רק על המספרים: 80, 0, 90, 70. 240 חלקי 4 = 60. התא הריק והמילה ״חסר״ לא נכנסים למכנה.'],['T','0 הוא מספר, ולכן הוא המינימום.'],['T','80 + 0 + 90 + 70 = 240. טקסט וריק מדולגים.']],
+ goal:'מה נכנס לחישוב: מספר, אפס, טקסט, ריק.',tip:'אפס נספר. טקסט וריק לא.'},
+{cp:'s-ctraps',tag:'שם הפונקציה',src:E,stem:'פונקציה המקבלת טווח של תאים, ומחזירה את מספר התאים בטווח שאינם ריקים (כולל תאים המכילים טקסט), נקראת:',claims:[],opts:['COUNT','COUNTBLANK','COUNTIF','COUNTA','SUM'],ans:3,
+ solx:['COUNTA סופרת כל תא שאינו ריק: מספר, טקסט ותאריך.','COUNT סופרת מספרים בלבד, COUNTBLANK סופרת ריקים, COUNTIF לפי תנאי, ו-SUM מסכמת.'],goal:'הבחנה בין פונקציות הספירה.',tip:'A כמו All: כל מה שאינו ריק.'},
+{cp:'s-ctraps',tag:'COUNT, COUNTA ו-COUNTBLANK',src:E,fs:U3,stem:EMPTY,claims:['התוצאה של הנוסחה {{=COUNT(C51:C57)}} תהיה 4','התוצאה של הנוסחה {{=COUNTA(C51:C57)}} תהיה 4','התוצאה של הנוסחה {{=COUNTBLANK(D51:D57)}} תהיה 5'],
+ chk:[{f:'=COUNT(C51:C57)',v:4},{f:'=COUNTA(C51:C57)',v:4},{f:'=COUNTBLANK(D51:D57)',v:5}],ask:ST,opts:['טענה 1 בלבד','טענות 1 ו-2','טענה 3 בלבד','טענות 1 ו-3','כל הטענות נכונות'],ans:3,
+ sol:[['T','מספרים בעמודה C: 12, 0, 7, 15.'],['F','COUNTA סופרת גם את ״טרם דווח״. התוצאה 5.'],['T','בעמודה D כתוב רק ב-D52 וב-D55. חמישה ריקים.']],
+ goal:'שלוש פונקציות הספירה על אותה טבלה.',tip:'ליד כל תא מסמנים: מספר, טקסט או ריק.'},
+{cp:'s-ctraps',tag:'ביטוי עם שתי פונקציות',src:E,fs:U3,stem:EMPTY,claims:['התוצאה של הנוסחה {{=COUNTA(C51:C57)-COUNT(C51:C57)}} תהיה 1','התוצאה של הנוסחה {{=COUNT(C51:C57)+COUNTBLANK(C51:C57)}} תהיה 7','התוצאה של הנוסחה {{=AVERAGE(C51:C57)}} תהיה 6.8'],
+ chk:[{f:'=COUNTA(C51:C57)-COUNT(C51:C57)',v:1},{f:'=COUNT(C51:C57)+COUNTBLANK(C51:C57)',v:7},{f:'=AVERAGE(C51:C57)',v:6.8}],ask:ST,opts:['טענה 1 בלבד','טענות 1 ו-2','טענה 2 בלבד','טענות 1 ו-3','כל הטענות שגויות'],ans:0,
+ sol:[['T','5 תאים לא ריקים פחות 4 מספרים: תא הטקסט האחד.'],['F','4 מספרים ו-2 ריקים: 6. תא הטקסט לא נספר באף אחת מהשתיים.'],['F','34 חלקי 4 = 8.5. מחלקים במספר התאים עם מספר, לא בתאים הלא ריקים.']],
+ goal:'חיבור וחיסור של תוצאות ספירה.',tip:'מחשבים כל פונקציה לבד, ורק אז את הביטוי.'},
+{cp:'s-aif',tag:'COUNTIF ו-AVERAGEIF',src:E,fs:U4,stem:'לפניכם נתוני טבלת Excel. בתאי העזר F71 עד F73 הוזנו תנאים.',claims:['התוצאה של הנוסחה {{=AVERAGEIF(C71:C77,F71,D71:D77)}} תהיה 85','התוצאה של הנוסחה {{=AVERAGEIF(D71:D77,F72)}} תהיה 89.25','התוצאה של הנוסחה {{=COUNTIF(D71:D77,F72)}} תהיה 3'],
+ chk:[{f:'=AVERAGEIF(C71:C77,F71,D71:D77)',v:85},{f:'=AVERAGEIF(D71:D77,F72)',v:89.25},{f:'=COUNTIF(D71:D77,F72)',v:3}],ask:ST,opts:['טענה 1 בלבד','טענות 1 ו-2','טענה 2 בלבד','טענות 2 ו-3','כל הטענות נכונות'],ans:1,
+ sol:[['T','שלושת תלמידי השיווק: 85, 70, 100. הממוצע 85.'],['T','התנאי והממוצע על אותה עמודה, ולכן די בשני חלקים: 85, 92, 80, 100. 357 חלקי 4.'],['F','⟦>=80⟧ כולל את 80. ארבעה ציונים, לא שלושה.']],
+ goal:'שני חלקים מול שלושה ב-AVERAGEIF.',tip:'התנאי והחישוב באותה עמודה: שני חלקים. אחרת: שלושה.'},
+{cp:'s-aif',tag:'תנאים: ביטוי משולב',src:E,fs:U4,stem:'לפניכם נתוני טבלת Excel. בתאי העזר F71 עד F73 הוזנו תנאים.',claims:['התוצאה של הנוסחה {{=COUNTIF(C71:C77,F71)+COUNTIF(C71:C77,F73)}} תהיה 5','התוצאה של הנוסחה {{=COUNT(D71:D77)-COUNTIF(D71:D77,F72)}} תהיה 3','הנוסחה {{=AVERAGEIF(C71:C77,F71)}} תחזיר הודעת שגיאה'],
+ chk:[{f:'=COUNTIF(C71:C77,F71)+COUNTIF(C71:C77,F73)',v:5},{f:'=COUNT(D71:D77)-COUNTIF(D71:D77,F72)',v:3},{f:'=AVERAGEIF(C71:C77,F71)',err:1}],ask:ST,opts:['טענה 1 בלבד','טענות 1 ו-2','טענה 3 בלבד','טענות 1 ו-3','כל הטענות נכונות'],ans:4,
+ sol:[['T','3 בשיווק ועוד 2 בניהול.'],['T','7 ציונים פחות 4 שעומדים בתנאי: מספר הציונים שמתחת ל-80.'],['T','בלי החלק השלישי הממוצע מחושב על עמודה C, שבה יש רק טקסט. התוצאה ⟦#DIV/0!⟧.']],
+ goal:'צירוף פונקציות, ומתי AVERAGEIF נכשלת.',tip:'ממוצע על טקסט בלבד: אין מה לחלק, ולכן שגיאה.'});}
+
 /* not taught yet (dragging both ways): kept in the file for lesson 5 */
 for(let i=Q.length-1;i>=0;i--)if(Q[i].next)Q.splice(i,1);
 /* taught in lesson 5 */
@@ -2963,23 +3004,23 @@ function openQLab(qi){const q=Q[qi];const msg=$('#labmsg');const cl=(q.chk||[]).
   openLab(cfg,'גיליון לניסוי · שאלה '+(qi+1));}
 /* ---------- build question slides ---------- */
 (function(){
-  const end=$('#s-end');
+  const end=$('#s-end'),after={};let cpn=0;const nCp=Q.filter(q=>q.cp).length;
   Q.forEach((q,i)=>{
-    const s=document.createElement('section');s.className='slide light qslide'+(q.fs?' wide':'')+(q.claims.length?' hasclaims':'');s.id='q-'+(i+1);s.dataset.title='שאלה '+(i+1)+' · '+q.tag;s.dataset.part='q';
+    const s=document.createElement('section');s.className='slide light qslide'+(q.fs?' wide':'')+(q.claims.length?' hasclaims':'');s.id='q-'+(i+1);s.dataset.title=(q.cp?'בדיקת מבחן · ':'שאלה '+(i+1)+' · ')+q.tag;s.dataset.part='q';
     const CL=(q.claims.length?`<div class="claims">${(q.table||q.fs)?'<div style="margin-bottom:4px">לפניכם מספר טענות:</div>':''}${q.claims.map((c,j)=>`<p><b>טענה ${j+1}:</b> ${fx(c)}</p>`).join('')}</div>`:'')+(q.ask?`<div class="ask">${fx(q.ask)}</div>`:'');
     let L;
     if(q.fs)L=`<div class="stem">${fx(q.stem)}</div><div class="qtw"><div class="qtab"><div class="qfs" data-q="${i}"></div></div><div class="qcl">${CL}</div></div>`;
     else{L=`<div class="stem">${fx(q.stem)}</div>`;if(q.table)L+=`<div class="qms" data-q="${i}"></div>`;L+=CL;}
     const R=q.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="L">${HL[j]}</span><span>${fo(o)}</span></button>`).join('')+
       `<div class="fb" id="fb${i}"></div><div class="qbtns"><button class="btn g solb">📖 פתרון מפורט</button>${(q.lab||q.fs)?'<button class="btn o labb" data-lab="'+i+'">🧪 גיליון לניסוי</button>':''}</div>`;
-    let S=`<button class="x">×</button><h4>פתרון שאלה ${i+1}</h4><div class="goal">🎯 מה השאלה בודקת: ${fx(q.goal)}</div>`;
+    let S=`<button class="x">×</button><h4>פתרון ${q.cp?'בדיקת המבחן':'שאלה '+(i+1)}</h4><div class="goal">🎯 מה השאלה בודקת: ${fx(q.goal)}</div>`;
     if(q.sol)S+=`<table><tr><th>טענה</th><th>נכונה / שגויה</th><th>נימוק</th></tr>${q.sol.map((x,j)=>`<tr><td>${j+1}</td><td class="${x[0]}">${x[0]==='T'?'נכונה':'שגויה'}</td><td>${fx(x[1])}</td></tr>`).join('')}</table>`;
     if(q.solx)S+=q.solx.map(x=>`<p class="ex">${fx(x)}</p>`).join('');
     const stl=storyList(q);if(stl.length)S+=`<div class="stbtns"><span>🎬 הדגמה מונפשת ב-Excel, שלב אחרי שלב:</span>${stl.map((t,k)=>`<button class="stb" data-k="${k}">${t.label}</button>`).join('')}</div>`;
     S+=`<div class="ans">התשובה הנכונה: ${HL[q.ans]}. ${fo(q.opts[q.ans])}</div><div class="tipx">💡 טיפ למבחן: ${fx(q.tip)}</div>`;
-    s.innerHTML=`<div class="qhead"><span class="qn">שאלה ${i+1}</span><span class="qtag">${esc(q.tag)}</span>${q.src?`<span class="qsrc">📝 ${esc(q.src)}</span>`:''}<span class="qprog">חלק ה · ${i+1} מתוך ${Q.length}</span></div>
+    s.innerHTML=`<div class="qhead"><span class="qn">${q.cp?'בדיקת מבחן '+(++cpn):'שאלה '+(i+1)}</span><span class="qtag">${esc(q.tag)}</span>${q.src?`<span class="qsrc">📝 ${esc(q.src)}</span>`:''}<span class="qprog">${q.cp?'בחוברת: שאלה 4.'+(i+1):'חלק ה · '+(i+1)+' מתוך '+(Q.length-nCp)}</span></div>
       <div class="qgrid"><div class="qL${(q.stem.length+q.claims.join('').length)>480?' sm':''}">${L}</div><div class="qR">${R}</div></div><div class="solp">${S}</div><div class="tagc y">בסגנון מבחן</div>`;
-    end.parentNode.insertBefore(s,end);
+    if(q.cp){const at=after[q.cp]||$('#'+q.cp);at.after(s);after[q.cp]=s;}else end.parentNode.insertBefore(s,end);
   });
 })();
 /* live sheets in questions */
@@ -2996,7 +3037,7 @@ $('#labreset').onclick=()=>{if(LABX){LABX.reset();$('#labmsg').textContent='';}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#labov').classList.contains('open')&&!(LABX&&(LABX.editing||LABX.painter))){$('#labov').classList.remove('open');}},true);
 /* quiz logic */
 const first={};
-$$('.qslide').forEach((s,i)=>{const q=Q[i];
+$$('.qslide').forEach(s=>{const i=+s.id.slice(2)-1,q=Q[i];
   s.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;const ok=j===q.ans;
     if(!(i in first))first[i]=ok;
     s.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked','ok','no'));
