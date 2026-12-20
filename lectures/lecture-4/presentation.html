@@ -1778,7 +1778,7 @@ class FSheet{
     if(s[0]==='='){if(stack.has(a))return new XErr('#CIRC','circ');stack.add(a);const v=this.evalF(s.slice(1),stack);stack.delete(a);return v;}
     return s;}
   effFm(a){const f=this.fm[a];if(f&&f.t&&f.t!=='gen')return f;const raw=this.cells[a];
-    if(typeof raw==='string'&&raw[0]==='='){const m=raw.match(/\$?[A-Z]{1,3}\$?\d+/);if(m&&!/\*|\//.test(raw)){const g=this.fm[m[0].replace(/\$/g,'')];if(g&&(g.t==='date'||g.t==='time'))return g;}}
+    if(typeof raw==='string'&&raw[0]==='='){const m=raw.match(/\$?[A-Z]{1,3}\$?\d+/);if(m&&!/\*|\//.test(raw)&&!/COUNT/i.test(raw)){const g=this.fm[m[0].replace(/\$/g,'')];if(g&&(g.t==='date'||g.t==='time'))return g;}}
     return f||{t:'gen'};}
   disp(a){const v=this.value(a);if(v instanceof XErr)return v.code==='#ERR'?'#NAME?':v.code==='#CIRC'?'0':v.code;if(v===null)return '';return fsFormat(v,this.effFm(a));}
   /* ---------- merges ---------- */
@@ -1862,7 +1862,11 @@ class FSheet{
         h+=`<td data-r="${r}" data-c="${c}"${m?` colspan="${m.c2-m.c1+1}" rowspan="${m.r2-m.r1+1}"`:''} class="${isN?'n':''}${isE?' e':''}${ov?' ov':''}${wrap?' wr':''}${this.inSel(r,c)?' insel':''}" style="${css}"><div class="cv" style="${ccss}"${typeof v==='string'&&/^[<>=]/.test(v)?' dir="ltr"':''}>${esc(txt)}</div>${AF&&r===AF.r1&&c>=AF.c1&&c<=AF.c2?`<i class="fdrop${this.flt[c]?' on':''}" data-fc="${c}" title="${this.flt[c]?'מסונן: לחצו לשינוי':'חץ סינון: מיון וסינון לפי העמודה'}">${this.flt[c]?'<svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>':'▾'}</i>`:''}</td>`;}
       h+='</tr>';}
     this.tbl.innerHTML=h+'</tbody>';this.tbl.classList.toggle('nogrid',!G);this.tbl.style.width=(34+this.colW.reduce((a,b)=>a+b,0))+'px';
-    this.tbl.querySelectorAll('td.n .cv, td.e .cv').forEach(cv=>{const td=cv.parentNode;if(td.classList.contains('wr'))return;if(cv.scrollWidth>td.clientWidth-2){cv.dataset.full=cv.textContent;cv.textContent='#'.repeat(Math.max(1,Math.floor((td.clientWidth-8)/9)));td.classList.add('hash');}});
+    this.tbl.querySelectorAll('td.n .cv, td.e .cv').forEach(cv=>{const td=cv.parentNode;if(td.classList.contains('wr'))return;if(cv.scrollWidth>td.clientWidth-2){
+      /* like Excel: a General number first drops decimals to fit the column, #### only if even the whole part does not */
+      const ad=this.A(+td.dataset.r,+td.dataset.c),v=this.value(ad),f=this.effFm(ad);
+      if(typeof v==='number'&&!Number.isInteger(v)&&(!f||!f.t||f.t==='gen')){for(let d=9;d>=0;d--){cv.textContent=String(+v.toFixed(d));if(cv.scrollWidth<=td.clientWidth-2)return;}}
+      cv.dataset.full=cv.textContent;cv.textContent='#'.repeat(Math.max(1,Math.floor((td.clientWidth-8)/9)));td.classList.add('hash');}});
     if(this.frozen){const hh=this.tbl.querySelector('thead tr').offsetHeight;this.tbl.querySelectorAll('tr.frz>*').forEach(x=>x.style.top=hh+'px');}
     this.host.querySelector('.fnb').textContent=this.kind==='col'?`${colL(this.c0+s.c1)}:${colL(this.c0+s.c2)}`:this.kind==='row'?`${this.r0+s.r1}:${this.r0+s.r2}`:this.A(this.act.r,this.act.c);
     if(!this.editing)this.fbar(this.rawStr(this.A(this.act.r,this.act.c)));
