@@ -665,6 +665,50 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .fs .fmenu hr{border:0;border-top:1px solid #e3e6e3;margin:3px 0}
 .fs .fmenu button .fi{vertical-align:-3px}
 
+/* ---------- Excel-like window and ribbon ---------- */
+.fs:not(.fsc){display:flex;flex-direction:column;background:#fff;border:1px solid #b9c2bb;border-radius:10px;box-shadow:0 16px 40px rgba(20,40,30,.22);font-family:'Segoe UI',Aptos,Calibri,Arial,sans-serif}
+.fs:not(.fsc) .ftitle{background:#107c41;padding:4px 10px;border-radius:9px 9px 0 0;min-height:30px}
+.fs .ftitle .fqa{display:flex;gap:2px;align-items:center;letter-spacing:0}.fs .ftitle .fqa i{font-style:normal;margin-left:4px}
+.fs .ftitle .fqa button{color:#fff;font-size:17px;width:26px;height:22px;border-radius:4px;line-height:1}.fs .ftitle .fqa button:hover{background:rgba(255,255,255,.2)}
+.fs .ftitle input.fsrch{width:170px;background:#fff;color:#222;border:0;border-radius:5px;padding:2px 10px;font:inherit;font-size:12px}
+.fs:not(.fsc) .frib{background:#f3f2f1;border-bottom:1px solid #d2d0ce;border-radius:0;padding:0 6px 6px}
+.fs .frib .ftabs{background:transparent;border:0;padding:1px 2px}
+.fs .frib .ftabs span{font-size:13px;padding:4px 12px;color:#323130}
+.fs .frib .ftabs span.fdoc{background:#107c41;color:#fff;border-radius:4px;margin-left:6px;font-weight:600}
+.fs .frib .ftabs span.on{font-weight:700;color:#000;box-shadow:inset 0 -3px 0 #107c41}
+.fs .frib .fpane{background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.14);padding:5px 2px 2px;gap:0;justify-content:flex-start;min-height:88px}
+.fs .frib .fg{padding:0 4px;border-left:1px solid #e1dfdd;justify-content:space-between}
+.fs .frib .fg>small{font-size:10.5px;color:#605e5c;line-height:1.3}
+.fs .frib .fr{gap:1px}.fs .frib .fcol{gap:0}
+.fs .frib .fb{height:27px;min-width:25px;padding:0 3px;font-size:13px;justify-content:center;gap:2px;color:#252423;border-radius:4px}
+.fs .frib .fb:hover{background:#e8f3ec;border-color:#b7d8c4}.fs .frib .fb:active{background:#cbe5d5}
+.fs .frib .fb.on{background:#c8e6d3;border-color:#8fc7a5}
+.fs .frib .fcol .fb{height:20px;font-size:12px}
+.fs .frib .fb.big{flex-direction:column;height:61px;min-width:40px;gap:2px;font-size:12px;line-height:1.1}
+.fs .frib .fb.big small{font-size:10.5px;line-height:1.15;text-align:center;color:#323130}
+.fs .frib .fb em{font-style:normal;font-size:9px;color:#605e5c}
+.fs .frib .fb sup{font-size:8px;color:#107c41}
+.fs .frib .dec{font-size:9px;line-height:1;font-weight:700;direction:ltr}
+.fs .frib select{height:25px;font-size:12px;border-color:#c8c6c4}
+.fs .frib .ffont{width:92px}.fs .frib .fsize{width:47px}.fs .frib .fnf{width:128px}
+.fs .frib .fi{width:17px;height:17px}.fs .frib .fi.big{width:28px;height:28px}
+.fs .ri{width:17px;height:17px;fill:none;stroke:#444;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fs .ri.big{width:30px;height:30px;stroke-width:1.2}
+.fs .fxic{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:19px;color:#107c41;background:#e8f3ec;border-radius:5px;width:30px;height:28px;display:grid;place-items:center}
+.fs .frib .bar{left:5px;right:13px;height:4px;bottom:2px}
+.fs .fmenu{top:30px;max-height:320px;overflow:auto;font-size:13px}
+.fs .fmenu button{color:#222}
+.fs .fmenu.pal{grid-template-columns:repeat(6,22px);gap:4px}.fs .fmenu.pal.open{display:grid}
+.fs .fmenu.pal .sw{border-radius:2px}
+.fs .fmenu .cs-good{background:#c6efce;color:#006100}.fs .fmenu .cs-bad{background:#ffc7ce;color:#9c0006}.fs .fmenu .cs-neutral{background:#ffeb9c;color:#9c5700}.fs .fmenu .cs-head{font-weight:700;border-bottom:2px solid #4472c4}.fs .fmenu .cs-total{font-weight:700;border-top:1px solid #222;border-bottom:3px double #222}.fs .fmenu .cs-input{background:#ffcc99;color:#3f3f76}
+.fs:not(.fsc) .ffbar{background:#f3f2f1;padding:5px 8px}
+.fs:not(.fsc) .ft th{background:#f5f5f5;border-color:#d0d0d0}
+.fs:not(.fsc) .ft th.hp{background:#d5e9de;color:#0b5c30}
+.fs .fzoom{display:flex;align-items:center;gap:6px}.fs .fzr{width:90px;accent-color:#107c41}
+.fs .fmq{position:absolute;border:2px dashed #107c41;pointer-events:none;z-index:7;box-sizing:border-box;animation:fmq .5s steps(2) infinite}
+@keyframes fmq{50%{border-color:#fff}}
+.fs .frib .ffont{width:74px}.fs .frib .fnf{width:104px}.fs .frib .fg{padding:0 3px}.fs .frib .fb{min-width:23px}.fs .frib .fb.big{min-width:36px;padding:2px}
+
 /* ===== lesson 2 additions ===== */
 .tg3{display:grid;grid-template-columns:286px 1fr;gap:14px;margin-top:12px;align-items:start;min-height:0}
 .tg3 .tcolR .rule{padding:10px 14px}
@@ -1004,6 +1048,18 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .qslide.wide.hasclaims .claims p{background:#fff;border-radius:12px;padding:9px 16px;margin:0 0 9px;box-shadow:0 2px 0 var(--line)}
 .qslide.wide.hasclaims .claims .f{font-size:1.04em}
 .qslide.wide.hasclaims>.tagc{display:none}
+
+/* lab slides: narrow task column, full Excel window */
+.slide .tg3{grid-template-columns:270px minmax(0,1fr)!important;gap:14px!important}
+.slide:has(.tg3){padding:14px 18px 40px!important}
+.slide:has(.tg3)>.big{font-size:27px!important;margin:0 0 8px}
+.slide:has(.tg3)>.tagc{display:none}
+.tg3 .tcolR .rule>span{font-size:16px!important;line-height:1.45}
+.tg3 .tcolR .rule>b{font-size:21px!important}
+.tg3 .tasks li.cur{font-size:17.5px!important;padding:10px 11px!important}
+.tg3 .msmsg{font-size:16px!important}
+.tg3 .tsheet{height:100%;min-height:0}
+.tg3 .tcolR .rule>b{font-size:17px!important;line-height:1.4}
 
 </style>
 </head>
@@ -1791,7 +1847,7 @@ class FSheet{
     Object.entries(o.st||{}).forEach(([k,v])=>this.forRange(k,a=>this.st[a]=Object.assign({},this.st[a]||{},JSON.parse(JSON.stringify(v)))));
     this.colW=Array.from({length:this.nc},(_,i)=>(o.colW&&o.colW[i])||86);this.rowH=Array.from({length:this.nr},(_,i)=>(o.rowH&&o.rowH[i])||28);
     const s=o.start||[1,0];this.act={r:s[0],c:s[1]};this.sel={r1:s[0],c1:s[1],r2:s[0],c2:s[1]};this.kind='cells';
-    this.frozen=!!o.frozen;this.grid=o.grid!==false;this.af=null;this.flt={};this.hid=new Set();this.found=null;this.closeFm&&this.closeFm();if(o.af)this.af=this.region(0,0);this.painter=null;this.undoS=[];this.editing=false;this.closePop();this.render();this.status();}
+    this.frozen=!!o.frozen;this.grid=o.grid!==false;this.af=null;this.flt={};this.hid=new Set();this.found=null;this.closeFm&&this.closeFm();if(o.af)this.af=this.region(0,0);this.painter=null;this.undoS=[];this.redoS=[];this.cf=[];this.editing=false;this.closePop();this.render();this.status();}
   A(r,c){return colL(this.c0+c)+(this.r0+r);}
   rc(a){const p=A2RC(a);return p?{r:p.r-this.r0,c:p.c-this.c0}:null;}
   forRange(k,fn){const [a,b]=k.split(':');const p=this.rc(a),q=b?this.rc(b):p;for(let r=Math.min(p.r,q.r);r<=Math.max(p.r,q.r);r++)for(let c=Math.min(p.c,q.c);c<=Math.max(p.c,q.c);c++)fn(this.A(r,c));}
@@ -1830,35 +1886,16 @@ class FSheet{
   ns(){const s=this.sel;return this.expand({r1:Math.min(s.r1,s.r2),r2:Math.max(s.r1,s.r2),c1:Math.min(s.c1,s.c2),c2:Math.max(s.c1,s.c2)});}
   eachSel(fn){const s=this.ns();for(let r=s.r1;r<=s.r2;r++)for(let c=s.c1;c<=s.c2;c++)fn(this.A(r,c),r,c,s);}
   /* ---------- undo ---------- */
-  snap(){this.undoS.push(JSON.stringify({cells:this.cells,fm:this.fm,st:this.st,merges:this.merges,colW:this.colW,rowH:this.rowH,frozen:this.frozen,grid:this.grid,af:this.af,flt:this.flt}));if(this.undoS.length>60)this.undoS.shift();}
-  undo(){const s=this.undoS.pop();if(!s){this.say('אין מה לבטל.');return;}Object.assign(this,JSON.parse(s));this.calcHid();this.render();this.status();this.emit('undo',{});}
+  snap(){this.undoS.push(JSON.stringify({cells:this.cells,fm:this.fm,st:this.st,merges:this.merges,colW:this.colW,rowH:this.rowH,frozen:this.frozen,grid:this.grid,af:this.af,flt:this.flt,cf:this.cf}));this.redoS=[];if(this.undoS.length>60)this.undoS.shift();}
+  undo(){const s=this.undoS.pop();if(!s){this.say('אין מה לבטל.');return;}this.redoS.push(this.pack());Object.assign(this,JSON.parse(s));this.calcHid();this.render();this.status();this.emit('undo',{});}
   emit(t,i){if(this.o.onEvent)this.o.onEvent(t,i||{},this);}
   say(h){if(this.o.say)this.o.say(h);else toast(h.replace(/<[^>]+>/g,''));}
   /* ---------- build ---------- */
   build(){const h=this.host;h.classList.add('fs');if(this.o.compact)h.classList.add('fsc');h.tabIndex=0;const f=this.f;
     const pal=(k,cs)=>cs.map(c=>`<button class="sw" data-k="${k}" data-v="${c}" style="background:${c}" title="${c}"></button>`).join('');
-    let rib='';
-    if(f.ribbon){rib=`<div class="frib"><div class="ftabs"><span class="fdoc">קובץ</span><span data-tab="home" class="on">בית</span><span data-tab="ins">הוספה</span><span data-tab="lay">פריסת עמוד</span><span data-tab="fx">נוסחאות</span><span data-tab="data">נתונים</span><span data-tab="view">תצוגה</span></div>
-      <div class="fpane" data-pane="home">
-        <div class="fg"><div class="fr"><button class="fb big" data-c="paste" title="הדבקה (Paste)">${fic('paste',1)}<small>הדבקה</small></button><div class="fcol"><button class="fb" data-c="cut" title="גזירה (Cut)">${fic('cut')} גזירה</button><button class="fb" data-c="copy" title="העתקה (Copy)">${fic('copy')} העתקה</button><button class="fb" data-c="painter" title="מברשת עיצוב (Format Painter). קליק: פעם אחת. דאבל קליק: עד ESC">${fic('painter')} מברשת עיצוב</button></div></div><small>לוח</small></div>
-        <div class="fg"><div class="fr"><select class="fsize" title="גודל גופן">${[9,10,11,12,14,16,18,20,24].map(s=>`<option ${s===11?'selected':''}>${s}</option>`).join('')}</select></div>
-          <div class="fr"><button class="fb" data-c="b" title="מודגש (Bold) Ctrl+B"><b>B</b></button><button class="fb" data-c="i" title="נטוי (Italic) Ctrl+I"><i>I</i></button><button class="fb" data-c="u" title="קו תחתון (Underline) Ctrl+U"><u>U</u></button><span class="fdd"><button class="fb" data-m="bd" title="גבולות (Borders)">${fic('bd')}▾</button><div class="fmenu" data-menu="bd"><button data-bd="all">▦ כל הגבולות</button><button data-bd="out">▢ גבולות חיצוניים</button><button data-bd="thick">⬛ גבול חיצוני עבה</button><button data-bd="dbl">⩸ גבול תחתון כפול (קו סיכום)</button><button data-bd="none">⬚ ללא גבול</button></div></span><span class="fdd"><button class="fb" data-m="bg" title="צבע מילוי (Fill Color)">${fic('bg')}<i class="bar" style="background:#ffe699"></i>▾</button><div class="fmenu pal" data-menu="bg">${pal('bg',['#ffffff','#ffe699','#c6efce','#ddebf7','#fce4d6','#e4dfec','#217346','#1f3864'])}</div></span><span class="fdd"><button class="fb" data-m="fc" title="צבע גופן (Font Color)"><b>A</b><i class="bar" style="background:#e0454f"></i>▾</button><div class="fmenu pal" data-menu="fc">${pal('color',['#000000','#e0454f','#217346','#2f6fd6','#c67a04','#7b3fc6','#ffffff'])}</div></span></div><small>גופן</small></div>
-        <div class="fg"><div class="fr"><button class="fb" data-c="ar" title="יישור לימין (Align Right)">${fic('ar')}</button><button class="fb" data-c="ac" title="מירכוז (Center)">${fic('ac')}</button><button class="fb" data-c="al" title="יישור לשמאל (Align Left)">${fic('al')}</button><button class="fb wide" data-c="wrap" title="גלישת טקסט (Wrap Text)">${fic('wrap')} גלישת טקסט</button></div>
-          <div class="fr"><span class="fdd"><button class="fb wide" data-c="merge" title="מיזוג ומירכוז (Merge &amp; Center)">${fic('merge')} מיזוג ומירכוז</button><button class="fb" data-m="mg" title="אפשרויות מיזוג">▾</button><div class="fmenu" data-menu="mg"><button data-mg="mc">⇔ מיזוג ומירכוז</button><button data-mg="un">✕ ביטול מיזוג תאים</button></div></span></div><small>יישור</small></div>
-        <div class="fg"><div class="fr"><select class="fnf" title="תבנית מספר (Number Format)">${FS_CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select></div>
-          <div class="fr"><button class="fb" data-c="cur" title="תבנית מטבע (Currency) ₪">₪</button><button class="fb" data-c="pct" title="סגנון אחוז (Percent Style)">%</button><button class="fb" data-c="comma" title="סגנון פסיק, מפריד אלפים (Comma Style)">,000</button><button class="fb" data-c="decup" title="הוספת ספרה עשרונית (Increase Decimal)">.0←.00</button><button class="fb" data-c="decdn" title="הסרת ספרה עשרונית (Decrease Decimal)">.00→.0</button></div><small>מספר</small></div>
-        ${f.data?`<div class="fg"><div class="fr"><span class="fdd"><button class="fb big" data-m="sf" title="מיון וסינון (Sort &amp; Filter)">${fic('sort',1)}<small>מיון וסינון ▾</small></button><div class="fmenu" data-menu="sf"><button data-sf="az">${fic('az')} מיון מהקטן לגדול / א עד ת</button><button data-sf="za">${fic('za')} מיון מהגדול לקטן / ת עד א</button><button data-sf="dlg">${fic('sort')} מיון מותאם אישית...</button><hr><button data-sf="flt">${fic('filter')} סינון</button><button data-sf="clr">${fic('fclear')} ניקוי</button></div></span></div><small>עריכה</small></div>`:''}
-        ${f.fc?`<div class="fg"><div class="fr"><button class="fb big" data-c="dlg" title="עיצוב תאים (Format Cells) Ctrl+1">${fic('cells',1)}<small>עיצוב תאים</small></button></div><small>תאים</small></div>`:''}
-      </div>
-      <div class="fpane" data-pane="data" hidden>
-        <div class="fg"><div class="fr"><div class="fcol"><button class="fb" data-s="az" title="מיון מהקטן לגדול / א עד ת (Sort A to Z)">${fic('az')} מיון א עד ת</button><button class="fb" data-s="za" title="מיון מהגדול לקטן / ת עד א (Sort Z to A)">${fic('za')} מיון ת עד א</button></div><button class="fb big" data-s="dlg" title="מיון (Sort): חלון מיון לפי כמה רמות">${fic('sort',1)}<small>מיון</small></button><button class="fb big fltb" data-s="flt" title="סינון (Filter). במק: Cmd+Shift+F, ב-Windows: Ctrl+Shift+L">${fic('filter',1)}<small>סינון</small></button><div class="fcol"><button class="fb" data-s="clr" title="ניקוי (Clear): הסרת כל תנאי הסינון">${fic('fclear')} ניקוי</button><button class="fb" data-s="re" title="החל מחדש (Reapply)">${fic('freapply')} החל מחדש</button></div></div><small>מיון וסינון</small></div>
-      </div>
-      <div class="fpane" data-pane="view" hidden>
-        <div class="fg"><div class="fr"><span class="fdd"><button class="fb big" data-m="fz" title="הקפאת חלוניות (Freeze Panes)">${fic('freeze',1)}<small>הקפאת חלוניות ▾</small></button><div class="fmenu" data-menu="fz"><button data-fz="top">הקפאת השורה העליונה</button><button data-fz="off">ביטול הקפאת חלוניות</button></div></span></div><small>חלון</small></div>
-        <div class="fg"><div class="fr"><label class="fchk"><input type="checkbox" class="fgridc" checked> קווי רשת</label></div><small>הצגה</small></div>
-      </div></div>`;}
-    const tb=this.o.compact?'':`<div class="ftitle"><span class="fqa">💾 ↶ ↷</span><b>${esc(this.o.file||'חוברת1.xlsx')}</b><span class="fsrch">🔍 חיפוש</span></div>`;
-    h.innerHTML=tb+rib+`<div class="ffbar"><div class="fnb"></div><span class="ffx">fx</span><div class="ffv"></div></div><div class="fwrap"><div class="fgrid"><table class="ft"></table><div class="fsel"><i class="fh" title="ידית מילוי: גררו כדי לשכפל"></i></div><div class="fghost"></div><div class="frefs"></div></div></div>${this.o.compact?'':`<div class="ftabsb"><span class="fnav">◀ ▶</span><span class="fstab">${esc(this.o.sheet||'גיליון1')}</span><span class="fadd">+</span></div>`}<div class="fsb"><span class="fmode">Ready</span><span class="ffound"></span><span class="fsum"></span><span class="fzoom">▭ ▦ ━━━●━━━ 100%</span></div><div class="fpop"></div><div class="ffm"></div><div class="fctx"></div><div class="fdlg"></div><div class="ftip"></div>`;
+    const rib=f.ribbon?fsRibbon(f,pal):'';
+    const tb=this.o.compact?'':`<div class="ftitle"><span class="fqa"><i title="שמירה אוטומטית">💾</i><button data-c="undo" title="ביטול (Ctrl+Z)">↶</button><button data-c="redo" title="ביצוע מחדש (Ctrl+Y)">↷</button></span><b>${esc(this.o.file||'חוברת1.xlsx')}</b><input class="fsrch" placeholder="🔍 חיפוש בגיליון"></div>`;
+    h.innerHTML=tb+rib+`<div class="ffbar"><div class="fnb"></div><span class="ffx">fx</span><div class="ffv"></div></div><div class="fwrap"><div class="fgrid"><table class="ft"></table><div class="fsel"><i class="fh" title="ידית מילוי: גררו כדי לשכפל"></i></div><div class="fghost"></div><div class="frefs"></div></div></div>${this.o.compact?'':`<div class="ftabsb"><span class="fnav">◀ ▶</span><span class="fstab">${esc(this.o.sheet||'גיליון1')}</span><span class="fadd">+</span></div>`}<div class="fsb"><span class="fmode">Ready</span><span class="ffound"></span><span class="fsum"></span><span class="fzoom"><input type="range" class="fzr" min="80" max="150" step="5" value="100"><b>100%</b></span></div><div class="fpop"></div><div class="ffm"></div><div class="fctx"></div><div class="fdlg"></div><div class="ftip"></div>`;
     this.tbl=h.querySelector('.ft');this.gridEl=h.querySelector('.fgrid');this.wrapEl=h.querySelector('.fwrap');this.box=h.querySelector('.fsel');this.ghost=h.querySelector('.fghost');this.refs=h.querySelector('.frefs');
     this.ctxEl=h.querySelector('.fctx');this.fmEl=h.querySelector('.ffm');this.dlg=h.querySelector('.fdlg');this.tip=h.querySelector('.ftip');
     if(this.o.viewH)this.wrapEl.style.maxHeight=this.o.viewH+'px';
@@ -1869,9 +1906,9 @@ class FSheet{
     h.addEventListener('keydown',e=>this.key(e));
     h.addEventListener('pointerdown',e=>{if(!e.target.closest('.fmenu,.fdd,.fctx,.fdlg,.ffm'))this.closePop();});
     h.querySelector('.ffbar').addEventListener('pointerdown',e=>{if(e.target.closest('.ffv')&&!this.editing&&this.f.edit){e.preventDefault();this.startEdit(this.rawStr(this.A(this.act.r,this.act.c)),'Edit');}});
-    if(f.ribbon)this.wireRibbon();}
+    if(f.ribbon)this.wireRibbon();this.wireExtra();}
   wireRibbon(){const h=this.host;
-    h.querySelectorAll('.ftabs [data-tab]').forEach(t=>t.onclick=()=>{const k=t.dataset.tab;if(k!=='home'&&k!=='view'&&k!=='data'){this.say('במפגש הזה עובדים בכרטיסיות <b>בית</b>, <b>נתונים</b> ו<b>תצוגה</b>.');return;}if(k==='data')this.emit('datatab',{});
+    h.querySelectorAll('.ftabs [data-tab]').forEach(t=>t.onclick=()=>{const k=t.dataset.tab;if(!h.querySelector(`.fpane[data-pane="${k}"]`)){this.say('במפגש הזה עובדים בכרטיסיות <b>בית</b>, <b>נתונים</b> ו<b>תצוגה</b>.');return;}if(k==='data')this.emit('datatab',{});
       h.querySelectorAll('.ftabs [data-tab]').forEach(x=>x.classList.toggle('on',x===t));h.querySelectorAll('.fpane').forEach(p=>p.hidden=p.dataset.pane!==k);});
     h.querySelector('.frib').addEventListener('pointerdown',e=>{if(!/SELECT|INPUT|OPTION/.test(e.target.tagName))e.preventDefault();});
     h.querySelectorAll('.frib [data-c]').forEach(b=>{b.addEventListener('click',()=>this.cmd(b.dataset.c,'ribbon'));});
@@ -1900,9 +1937,9 @@ class FSheet{
         const ov=!isN&&!wrap&&!m&&txt!==''&&(c+1>=this.nc||nb);
         let al=st.al||(m?'c':null);const lat=typeof v==='string'&&/^[^\u0590-\u05FFA-Za-z]*[A-Za-z]/.test(v);const ta=al==='c'?'center':al==='l'?'left':al==='r'?'right':(lat?'left':'right');
         const bd=st.bd||{};const bs=k=>bd[k]?(bd[k]===3?'3px double #000':bd[k]===2?'2.5px solid #000':'1px solid #000'):'';
-        const css=[st.bg?'background:'+st.bg:'',bs('t')?'border-top:'+bs('t'):'',bs('b')?'border-bottom:'+bs('b'):'',bs('l')?'border-left:'+bs('l'):'',bs('r')?'border-right:'+bs('r'):''].filter(Boolean).join(';');
-        const ccss=[st.b?'font-weight:700':'',st.i?'font-style:italic':'',st.u?'text-decoration:underline':'',st.color?'color:'+st.color:'',st.size?'font-size:'+Math.round(st.size*1.36)+'px':'',st.font==='David'?'font-family:David,"David Libre",serif':st.font==='Calibri'?'font-family:Calibri,Carlito,Arial,sans-serif':'','text-align:'+ta,wrap?'white-space:pre-wrap':'white-space:pre'].filter(Boolean).join(';');
-        h+=`<td data-r="${r}" data-c="${c}"${m?` colspan="${m.c2-m.c1+1}" rowspan="${m.r2-m.r1+1}"`:''} class="${isN?'n':''}${isE?' e':''}${ov?' ov':''}${wrap?' wr':''}${this.inSel(r,c)?' insel':''}" style="${css}"><div class="cv" style="${ccss}"${typeof v==='string'&&/^[<>=]/.test(v)?' dir="ltr"':''}>${esc(txt)}</div>${AF&&r===AF.r1&&c>=AF.c1&&c<=AF.c2?`<i class="fdrop${this.flt[c]?' on':''}" data-fc="${c}" title="${this.flt[c]?'מסונן: לחצו לשינוי':'חץ סינון: מיון וסינון לפי העמודה'}">${this.flt[c]?'<svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>':'▾'}</i>`:''}</td>`;}
+        const css=[st.bg?'background:'+st.bg:'',st.va?'vertical-align:'+st.va:'',bs('t')?'border-top:'+bs('t'):'',bs('b')?'border-bottom:'+bs('b'):'',bs('l')?'border-left:'+bs('l'):'',bs('r')?'border-right:'+bs('r'):''].filter(Boolean).join(';');
+        const cf=this.cfCss(r,c,v);const ccss=[cf.text,st.s?'text-decoration:line-through'+(st.u?' underline':''):'',st.ind?'padding-inline-start:'+st.ind*14+'px':'',st.font&&st.font!=='David'&&st.font!=='Calibri'?'font-family:'+st.font+',sans-serif':'',st.b?'font-weight:700':'',st.i?'font-style:italic':'',st.u?'text-decoration:underline':'',st.color?'color:'+st.color:'',st.size?'font-size:'+Math.round(st.size*1.36)+'px':'',st.font==='David'?'font-family:David,"David Libre",serif':st.font==='Calibri'?'font-family:Calibri,Carlito,Arial,sans-serif':'','text-align:'+ta,wrap?'white-space:pre-wrap':'white-space:pre'].filter(Boolean).join(';');
+        h+=`<td data-cf="1" data-r="${r}" data-c="${c}"${m?` colspan="${m.c2-m.c1+1}" rowspan="${m.r2-m.r1+1}"`:''} class="${isN?'n':''}${isE?' e':''}${ov?' ov':''}${wrap?' wr':''}${this.inSel(r,c)?' insel':''}" style="${css}${this.cfCss(r,c,v).cell}"><div class="cv" style="${ccss}"${typeof v==='string'&&/^[<>=]/.test(v)?' dir="ltr"':''}>${esc(txt)}</div>${AF&&r===AF.r1&&c>=AF.c1&&c<=AF.c2?`<i class="fdrop${this.flt[c]?' on':''}" data-fc="${c}" title="${this.flt[c]?'מסונן: לחצו לשינוי':'חץ סינון: מיון וסינון לפי העמודה'}">${this.flt[c]?'<svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>':'▾'}</i>`:''}</td>`;}
       h+='</tr>';}
     this.tbl.innerHTML=h+'</tbody>';this.tbl.classList.toggle('nogrid',!G);this.tbl.style.width=(34+this.colW.reduce((a,b)=>a+b,0))+'px';
     this.tbl.querySelectorAll('td.n .cv, td.e .cv').forEach(cv=>{const td=cv.parentNode;if(td.classList.contains('wr'))return;if(cv.scrollWidth>td.clientWidth-2){
@@ -1913,7 +1950,7 @@ class FSheet{
     if(this.frozen){const hh=this.tbl.querySelector('thead tr').offsetHeight;this.tbl.querySelectorAll('tr.frz>*').forEach(x=>x.style.top=hh+'px');}
     this.host.querySelector('.fnb').textContent=this.kind==='col'?`${colL(this.c0+s.c1)}:${colL(this.c0+s.c2)}`:this.kind==='row'?`${this.r0+s.r1}:${this.r0+s.r2}`:this.A(this.act.r,this.act.c);
     if(!this.editing)this.fbar(this.rawStr(this.A(this.act.r,this.act.c)));
-    this.placeBox();this.syncRibbon();}
+    this.placeBox();this.marquee();this.syncRibbon();}
   inSel(r,c){const s=this.ns();return s.r1<=r&&r<=s.r2&&s.c1<=c&&c<=s.c2&&(s.r1!==s.r2||s.c1!==s.c2)&&!(r===this.act.r&&c===this.act.c);}
   fbar(t,colored){const el=this.host.querySelector('.ffv');if(colored)el.innerHTML=colored;else el.textContent=t;el.dir=String(t)[0]==='='?'ltr':'auto';}
   syncRibbon(){if(!this.f.ribbon)return;const a=this.A(this.act.r,this.act.c),st=this.st[a]||{},f=this.fm[a]||{t:'gen'};const h=this.host;
@@ -2009,7 +2046,7 @@ class FSheet{
       this.emit('dialogok',{W,sel:this.ns()});};
     paint();this.emit('dialog',{});}
   /* ---------- commands ---------- */
-  cmd(c,via){const a=this.A(this.act.r,this.act.c);const st=this.st[a]||{};const f=this.fm[a]||{t:'gen'};
+  cmd(c,via){if(c==='undo')return this.undo();if(c==='redo')return this.redo();const a=this.A(this.act.r,this.act.c);const st=this.st[a]||{};const f=this.fm[a]||{t:'gen'};
     if(c==='b'||c==='i'||c==='u')return this.applySt(c,!st[c]);
     if(c==='ar'||c==='ac'||c==='al')return this.applySt('al',st.al===c[1]?undefined:c[1]);
     if(c==='wrap'){const on=!st.wrap;this.applySt('wrap',on,true);this.emit('wrap',{on,via,sel:this.ns()});return;}
@@ -2020,7 +2057,7 @@ class FSheet{
     if(c==='pct')return this.setFm(()=>({t:'pct',dec:0}),via);
     if(c==='comma')return this.setFm(g=>({t:'num',dec:g&&g.t==='num'?g.dec:2,sep:true}),via);
     if(c==='decup'||c==='decdn')return this.setFm(g=>{g=Object.assign({},g||{t:'gen'});if(g.t==='gen'||!g.t){const v=this.value(a);const d=typeof v==='number'?((fsGen(v).split('.')[1]||'').length):0;g={t:'num',dec:d,sep:false};}g.dec=Math.max(0,Math.min(6,(g.dec??2)+(c==='decup'?1:-1)));return g;},via);
-    if(c==='paste'||c==='cut'||c==='copy')return this.say('העתקה והדבקה לא נדרשות בשקף הזה.');}
+    return this.cmd2(c,via);}
   applySt(k,v,quiet){this.snap();this.eachSel(a=>{const s=this.st[a]=this.st[a]||{};if(v===undefined||v===null)delete s[k];else s[k]=v;});this.render();this.status();this.host.focus({preventScroll:true});if(!quiet)this.emit('style',{k,v,sel:this.ns()});}
   setFm(fn,via){this.snap();this.eachSel(a=>{this.fm[a]=fn(this.fm[a]);});this.render();this.status();this.host.focus({preventScroll:true});const g=this.fm[this.A(this.act.r,this.act.c)]||{};this.emit('numfmt',{t:g.t,dec:g.dec,sep:!!g.sep,sym:g.sym,via,sel:this.ns()});}
   border(kind,quiet){if(!quiet)this.snap();const s=this.ns();
@@ -2048,8 +2085,10 @@ class FSheet{
     const D={ArrowDown:[1,0],ArrowUp:[-1,0],ArrowLeft:[0,1],ArrowRight:[0,-1]};
     if(D[k]){e.preventDefault();e.stopPropagation();this.arrow(D[k],e.shiftKey);return;}
     if(k==='Enter'||k==='Tab'){e.preventDefault();e.stopPropagation();this.arrow(k==='Enter'?[e.shiftKey?-1:1,0]:[0,e.shiftKey?-1:1],false);return;}
-    if(k==='Escape'){if(this.painter){e.stopPropagation();this.painterOff();this.say('מברשת העיצוב כובתה.');}return;}
-    if(mod&&(k==='z'||k==='Z')){e.preventDefault();e.stopPropagation();this.undo();return;}
+    if(k==='Escape'){if(this.clip){this.clip=null;this.render();}if(this.painter){e.stopPropagation();this.painterOff();this.say('מברשת העיצוב כובתה.');}return;}
+    if(mod&&(k==='z'||k==='Z')){e.preventDefault();e.stopPropagation();e.shiftKey?this.redo():this.undo();return;}
+    if(mod&&(k==='y'||k==='Y')){e.preventDefault();e.stopPropagation();this.redo();return;}
+    if(mod&&/^[cxvd]$/i.test(k)){e.preventDefault();e.stopPropagation();this.cmd({c:'copy',x:'cut',v:'paste',d:'filld'}[k.toLowerCase()],'key');return;}
     if(mod&&!e.shiftKey&&(k==='a'||k==='A')){e.preventDefault();e.stopPropagation();const R=this.region(this.act.r,this.act.c);this.sel={r1:R.r1,c1:R.c1,r2:R.r2,c2:R.c2};this.kind='cells';this.render();this.status();this.emit('select',{kind:'region',sel:this.ns()});return;}
     if(mod&&e.shiftKey&&(k==='l'||k==='L'||k==='f'||k==='F')){e.preventDefault();e.stopPropagation();this.dataCmd('flt','key');return;}
     if(mod&&k==='1'){e.preventDefault();e.stopPropagation();this.openDlg();return;}
@@ -2118,6 +2157,117 @@ class FSheet{
 
 /* helpers for checks */
 const fsv=(x,a)=>x.value(a), fsr=(x,a)=>x.cells[a], fsf=(x,a)=>x.fm[a]||{t:'gen'}, fst=(x,a)=>x.st[a]||{};
+
+/* ---------- Excel-like ribbon ---------- */
+const fsI=(p,cls)=>`<svg class="ri${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const FS_RI={
+ sum:'<path d="M17 6V4H6l7 8-7 8h11v-2" stroke="#217346" stroke-width="2.4"/>',
+ fill:'<rect x="4" y="3" width="16" height="6" fill="#dbeafe" stroke="#2f6fd6"/><path d="M12 11v9M8 17l4 4 4-4" stroke="#2f6fd6"/>',
+ clear:'<path d="m4 15 9-10 7 6-8 9H8z" fill="#f8bfd4" stroke="#b83a6a"/><path d="M9 10l7 6M11 21h9" stroke="#b83a6a"/>',
+ cf:'<rect x="3" y="3" width="18" height="18" fill="#fff" stroke="#888"/><rect x="5" y="5" width="9" height="4" fill="#e0454f" stroke="none"/><rect x="5" y="10" width="14" height="4" fill="#5b9bd5" stroke="none"/><rect x="5" y="15" width="6" height="4" fill="#70ad47" stroke="none"/>',
+ table:'<rect x="3" y="4" width="18" height="16" fill="#fff" stroke="#2f6fd6"/><rect x="3" y="4" width="18" height="5" fill="#2f6fd6" stroke="none"/><path d="M3 14h18M9 9v11M15 9v11" stroke="#2f6fd6"/>',
+ styles:'<rect x="3" y="3" width="8" height="8" fill="#c6efce" stroke="#888"/><rect x="13" y="3" width="8" height="8" fill="#ffc7ce" stroke="#888"/><rect x="3" y="13" width="8" height="8" fill="#ffeb9c" stroke="#888"/><rect x="13" y="13" width="8" height="8" fill="#ddebf7" stroke="#888"/>',
+ width:'<rect x="6" y="6" width="12" height="12" fill="#fff" stroke="#555"/><path d="M2 12h20M5 9l-3 3 3 3M19 9l3 3-3 3" stroke="#217346"/>',
+ top:'<path d="M4 4h16M12 20V9M8 12l4-4 4 4"/>',mid:'<path d="M4 12h16M12 2v6M9 6l3 3 3-3M12 22v-6M9 18l3-3 3 3"/>',bot:'<path d="M4 20h16M12 4v11M8 12l4 4 4-4"/>',
+ indm:'<path d="M4 5h16M4 19h16M13 10h7M13 14h7M4 12h6M7 9l3 3-3 3"/>',indl:'<path d="M4 5h16M4 19h16M13 10h7M13 14h7M10 12H4M7 9l-3 3 3 3"/>'};
+const fsFonts=['Aptos','Calibri','Arial','David','Tahoma','Courier New','Georgia'];
+function fsRibbon(f,pal){
+  const b=(c,title,inner,cls)=>`<button class="fb${cls?' '+cls:''}" data-c="${c}" title="${title}">${inner}</button>`;
+  const big=(attr,title,icon,label)=>`<button class="fb big" ${attr} title="${title}">${icon}<small>${label}</small></button>`;
+  const dd=(m,btn,items,cls)=>`<span class="fdd">${btn}<div class="fmenu${cls?' '+cls:''}" data-menu="${m}">${items}</div></span>`;
+  const g=(label,body)=>`<div class="fg">${body}<small>${label}</small></div>`;
+  const row=x=>`<div class="fr">${x}</div>`, col=x=>`<div class="fcol">${x}</div>`;
+  const it=(c,t)=>`<button data-c="${c}">${t}</button>`;
+  const clip=g('לוח',row(big('data-c="paste"','הדבקה (Ctrl+V)',fic('paste',1),'הדבקה')+col(b('cut','גזירה (Ctrl+X)',fic('cut'))+b('copy','העתקה (Ctrl+C)',fic('copy'))+b('painter','מברשת עיצוב',fic('painter')))));
+  const font=g('גופן',row(`<select class="ffont" title="גופן">${fsFonts.map(x=>`<option>${x}</option>`).join('')}</select><select class="fsize" title="גודל גופן">${[9,10,11,12,14,16,18,20,24,28].map(x=>`<option ${x===11?'selected':''}>${x}</option>`).join('')}</select>${b('grow','הגדלת גופן','A<sup>▲</sup>')}${b('shrink','הקטנת גופן','<small>A</small><sup>▼</sup>')}`)+
+    row(b('b','מודגש (Ctrl+B)','<b>B</b>')+b('i','נטוי (Ctrl+I)','<i>I</i>')+b('u','קו תחתון (Ctrl+U)','<u>U</u>')+b('s','קו חוצה','<s>ab</s>')+
+     dd('bd',`<button class="fb" data-m="bd" title="גבולות">${fic('bd')}<em>▾</em></button>`,'<button data-bd="all">▦ כל הגבולות</button><button data-bd="out">▢ גבולות חיצוניים</button><button data-bd="thick">⬛ גבול חיצוני עבה</button><button data-bd="dbl">⩸ גבול תחתון כפול</button><button data-bd="none">⬚ ללא גבול</button>')+
+     dd('bg',`<button class="fb" data-m="bg" title="צבע מילוי">${fic('bg')}<i class="bar" style="background:#ffff00"></i><em>▾</em></button>`,pal('bg',['#ffffff','#000000','#c00000','#ff0000','#ffc000','#ffff00','#92d050','#00b050','#00b0f0','#0070c0','#002060','#7030a0','#ddebf7','#fce4d6','#e2efda','#fff2cc','#ededed','#bdd7ee','#f8cbad','#c6e0b4','#ffe699','#d9d9d9','#c6efce','#ffc7ce']),'pal')+
+     dd('fc',`<button class="fb" data-m="fc" title="צבע גופן"><b>A</b><i class="bar" style="background:#c00000"></i><em>▾</em></button>`,pal('color',['#000000','#ffffff','#c00000','#ff0000','#ffc000','#c67a04','#00b050','#217346','#00b0f0','#0070c0','#002060','#7030a0','#595959','#7f7f7f','#9c0006','#006100']),'pal')));
+  const align=g('יישור',row(b('vt','יישור למעלה',fsI(FS_RI.top))+b('vm','יישור לאמצע',fsI(FS_RI.mid))+b('vb','יישור למטה',fsI(FS_RI.bot))+b('wrap','גלישת טקסט',fic('wrap'),'wide'))+
+    row(b('ar','יישור לימין',fic('ar'))+b('ac','מירכוז',fic('ac'))+b('al','יישור לשמאל',fic('al'))+b('indm','הגדלת כניסה',fsI(FS_RI.indm))+b('indl','הקטנת כניסה',fsI(FS_RI.indl))+
+     `<span class="fdd"><button class="fb wide" data-c="merge" title="מיזוג ומירכוז">${fic('merge')}</button><button class="fb" data-m="mg" title="אפשרויות מיזוג"><em>▾</em></button><div class="fmenu" data-menu="mg"><button data-mg="mc">⇔ מיזוג ומירכוז</button><button data-mg="un">✕ ביטול מיזוג תאים</button></div></span>`));
+  const num=g('מספר',row(`<select class="fnf" title="תבנית מספר">${FS_CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select>`)+
+    row(b('cur','מטבע ₪','₪')+b('pct','אחוזים','%')+b('comma','מפריד אלפים','<b>,</b>000')+b('decup','הוספת ספרה עשרונית','<span class="dec">←0<br>.00</span>')+b('decdn','הסרת ספרה עשרונית','<span class="dec">.00<br>→0</span>')));
+  const styles=g('סגנונות',row(
+    dd('cf',big('data-m="cf"','עיצוב מותנה',fsI(FS_RI.cf,'big'),'עיצוב<br>מותנה ▾'),it('cf_gt','🔴 גדול מ...')+it('cf_lt','🔵 קטן מ...')+it('cf_eq','🟡 שווה ל...')+it('cf_bar','📊 סרגלי נתונים')+it('cf_scale','🌈 סולם צבעים')+'<hr>'+it('cf_clr','✕ ניקוי כללים'))+
+    dd('tbl',big('data-m="tbl"','עיצוב כטבלה',fsI(FS_RI.table,'big'),'עיצוב<br>כטבלה ▾'),it('tbl_blue','🟦 כחול')+it('tbl_green','🟩 ירוק')+it('tbl_orange','🟧 כתום')+it('tbl_gray','⬜ אפור'))+
+    dd('cs',big('data-m="cs"','סגנונות תא',fsI(FS_RI.styles,'big'),'סגנונות<br>תא ▾'),['normal|רגיל','good|טוב','bad|רע','neutral|ניטרלי','head|כותרת','total|סה״כ','input|קלט'].map(x=>{const[k,t]=x.split('|');return `<button data-c="cs_${k}" class="cs cs-${k}">${t}</button>`;}).join(''))));
+  const cells=f.fc?g('תאים',row(dd('fmtc',big('data-m="fmtc"','תבנית תאים',fsI(FS_RI.width,'big'),'תבנית ▾'),it('dlg','🧾 עיצוב תאים... (Ctrl+1)')+it('autow','↔ התאמה אוטומטית של רוחב')+it('widthd','📏 רוחב עמודה...')+it('rowup','↕ הגדלת גובה שורה')+it('rowdn','↕ הקטנת גובה שורה')))):'';
+  const edit=g('עריכה',row(col(
+    dd('sum',`<button class="fb wide" data-m="sum" title="סכום אוטומטי">${fsI(FS_RI.sum)} Σ אוטומטי<em>▾</em></button>`,it('as_SUM','Σ סכום (SUM)')+it('as_AVERAGE','ממוצע (AVERAGE)')+it('as_COUNT','ספירת מספרים (COUNT)')+it('as_MAX','מקסימום (MAX)')+it('as_MIN','מינימום (MIN)'))+
+    dd('fil',`<button class="fb wide" data-m="fil" title="מילוי">${fsI(FS_RI.fill)} מילוי<em>▾</em></button>`,it('filld','↓ מילוי למטה (Ctrl+D)')+it('filll','← מילוי שמאלה'))+
+    dd('clr',`<button class="fb wide" data-m="clr" title="ניקוי">${fsI(FS_RI.clear)} ניקוי<em>▾</em></button>`,it('clr_all','ניקוי הכל')+it('clr_fmt','ניקוי עיצובים')+it('clr_val','ניקוי תוכן')))+
+    (f.data?dd('sf',big('data-m="sf"','מיון וסינון',fic('sort',1),'מיון<br>וסינון ▾'),`<button data-sf="az">${fic('az')} מהקטן לגדול / א עד ת</button><button data-sf="za">${fic('za')} מהגדול לקטן / ת עד א</button><button data-sf="dlg">${fic('sort')} מיון מותאם אישית...</button><hr><button data-sf="flt">${fic('filter')} סינון</button><button data-sf="clr">${fic('fclear')} ניקוי</button>`):'')));
+  const fnbtn=(fn,label)=>`<button class="fb big" data-c="fn_${fn}" title="${fn}"><span class="fxic">fx</span><small>${label}<br>${fn}</small></button>`;
+  const fxpane=g('ספריית פונקציות',row(big('data-c="as_SUM"','סכום אוטומטי',fsI(FS_RI.sum,'big'),'סכום<br>אוטומטי')+fnbtn('AVERAGE','ממוצע')+fnbtn('MIN','מינימום')+fnbtn('MAX','מקסימום')))+
+    g('סטטיסטיות',row(fnbtn('COUNT','ספירה')+fnbtn('COUNTA','לא ריקים')+fnbtn('COUNTBLANK','ריקים')+fnbtn('COUNTIF','ספירה בתנאי')+fnbtn('AVERAGEIF','ממוצע בתנאי')));
+  const data=f.data?g('מיון וסינון',row(col(`<button class="fb wide" data-s="az">${fic('az')} א עד ת</button><button class="fb wide" data-s="za">${fic('za')} ת עד א</button>`)+big('data-s="dlg"','מיון',fic('sort',1),'מיון')+`<button class="fb big fltb" data-s="flt" title="סינון">${fic('filter',1)}<small>סינון</small></button>`+col(`<button class="fb wide" data-s="clr">${fic('fclear')} ניקוי</button><button class="fb wide" data-s="re">${fic('freapply')} החל מחדש</button>`))):'';
+  const view=g('חלון',row(dd('fz',big('data-m="fz"','הקפאת חלוניות',fic('freeze',1),'הקפאת<br>חלוניות ▾'),'<button data-fz="top">הקפאת השורה העליונה</button><button data-fz="off">ביטול הקפאה</button>')))+g('הצגה',row('<label class="fchk"><input type="checkbox" class="fgridc" checked> קווי רשת</label>'));
+  const tabs=[['home','בית'],['fx','נוסחאות']].concat(data?[['data','נתונים']]:[],[['view','תצוגה']]);
+  const panes={home:clip+font+align+num+styles+cells+edit,fx:fxpane,data,view};
+  return `<div class="frib"><div class="ftabs"><span class="fdoc">קובץ</span>${tabs.map(([k,t],i)=>`<span data-tab="${k}"${i?'':' class="on"'}>${t}</span>`).join('')}</div>${tabs.map(([k],i)=>`<div class="fpane" data-pane="${k}"${i?' hidden':''}>${panes[k]}</div>`).join('')}</div>`;}
+
+Object.assign(FSheet.prototype,{
+  wireExtra(){const h=this.host;
+    h.querySelectorAll('.ftitle [data-c]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>this.cmd(b.dataset.c);});
+    const q=h.querySelector('input.fsrch');if(q){q.onkeydown=e=>{e.stopPropagation();if(e.key!=='Enter')return;const t=q.value.trim();if(!t)return;const hit=[];for(let r=0;r<this.nr;r++)for(let c=0;c<this.nc;c++)if(!this.hid.has(r)&&this.disp(this.A(r,c)).includes(t))hit.push({r,c});
+      if(!hit.length){this.say('לא נמצא: '+esc(t));return;}const i=hit.findIndex(x=>x.r>this.act.r||(x.r===this.act.r&&x.c>this.act.c));const x=hit[i<0?0:i];this.act={...x};this.sel={r1:x.r,c1:x.c,r2:x.r,c2:x.c};this.kind='cells';this.render();this.status();this.scrollTo(x.r);};}
+    const z=h.querySelector('.fzr');if(z){z.oninput=()=>{this.gridEl.style.zoom=z.value/100;z.nextElementSibling.textContent=z.value+'%';};z.onkeydown=e=>e.stopPropagation();}
+    const ff=h.querySelector('.ffont');if(ff)ff.onchange=()=>this.applySt('font',ff.value==='Aptos'?null:ff.value);},
+  pack(){return JSON.stringify({cells:this.cells,fm:this.fm,st:this.st,merges:this.merges,colW:this.colW,rowH:this.rowH,frozen:this.frozen,grid:this.grid,af:this.af,flt:this.flt,cf:this.cf});},
+  redo(){const s=this.redoS.pop();if(!s){this.say('אין מה לבצע מחדש.');return;}this.undoS.push(this.pack());Object.assign(this,JSON.parse(s));this.calcHid();this.render();this.status();this.emit('redo',{});},
+  done(t,i){this.render();this.status();this.host.focus({preventScroll:true});this.emit(t,i||{});},
+  cfCss(r,c,v){const out={cell:'',text:''};if(typeof v!=='number'||!this.cf)return out;
+    for(const k of this.cf){const R=k.s;if(r<R.r1||r>R.r2||c<R.c1||c>R.c2)continue;
+      if(k.t==='gt'||k.t==='lt'||k.t==='eq'){const hit=k.t==='gt'?v>k.x:k.t==='lt'?v<k.x:v===k.x;if(hit){const col={gt:['#ffc7ce','#9c0006'],lt:['#ddebf7','#1f4e79'],eq:['#ffeb9c','#9c5700']}[k.t];out.cell=';background:'+col[0];out.text='color:'+col[1];}continue;}
+      const vals=[];for(let y=R.r1;y<=R.r2;y++)for(let x=R.c1;x<=R.c2;x++){const u=this.value(this.A(y,x));if(typeof u==='number')vals.push(u);}
+      const lo=Math.min(...vals),hi=Math.max(...vals),p=hi===lo?1:(v-lo)/(hi-lo);
+      if(k.t==='bar')out.cell=`;background:linear-gradient(to left,#8fbcea ${Math.round(12+p*83)}%,transparent 0)`;
+      else out.cell=`;background:hsl(${Math.round(p*120)},70%,80%)`;}
+    return out;},
+  marquee(){if(this.mq){this.mq.remove();this.mq=null;}if(!this.clip)return;const R=this.rectOf(this.clip.s),d=document.createElement('div');d.className='fmq';Object.assign(d.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px'});this.gridEl.appendChild(d);this.mq=d;},
+  ask(title,label,init,ok){const d=this.dlg;d.innerHTML=`<div class="fdt">${title}</div><div class="fdb2"><label>${label} <input value="${init}"></label></div><div class="fdf"><button class="ok">אישור</button><button class="no">ביטול</button></div>`;d.style.display='block';d.style.width='320px';
+    const i=d.querySelector('input'),go=()=>{d.style.display='none';ok(i.value);},no=()=>{d.style.display='none';this.host.focus();};i.focus();i.select();d.querySelector('.ok').onclick=go;d.querySelector('.no').onclick=no;i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')go();if(e.key==='Escape')no();};},
+  autoRange(){const {r,c}=this.act;const num=(y,x)=>typeof this.value(this.A(y,x))==='number';const s=this.ns();
+    if(s.r2>s.r1||s.c2>s.c1)return{sel:s,target:s.r2>s.r1?{r:s.r2+1,c:s.c1}:{r:s.r1,c:s.c2+1}};
+    let y=r-1;while(y>=0&&num(y,c))y--;if(y<r-1)return{sel:{r1:y+1,r2:r-1,c1:c,c2:c},target:{r,c}};
+    let x=c-1;while(x>=0&&num(r,x))x--;if(x<c-1)return{sel:{r1:r,r2:r,c1:x+1,c2:c-1},target:{r,c}};return{sel:null,target:{r,c}};},
+  insertFn(fn,auto){if(!this.f.edit)return this.say('הגיליון הזה לקריאה בלבד.');if(this.editing)this.commit();
+    const R=auto?this.autoRange():{sel:null,target:this.act};const t=R.target;if(!this.inb(t.r,t.c))return this.say('אין מקום לתוצאה מתחת לטווח.');
+    this.act={r:t.r,c:t.c};this.sel={r1:t.r,c1:t.c,r2:t.r,c2:t.c};this.kind='cells';this.render();
+    const rng=R.sel?this.A(R.sel.r1,R.sel.c1)+':'+this.A(R.sel.r2,R.sel.c2):'';this.startEdit('='+fn+'('+rng+(rng?')':''),'Enter');this.say(rng?'בדקו את הטווח, ואז <b>Enter</b>.':'גררו על הטווח, ואז <b>Enter</b>.');},
+  cmd2(c){const s=this.ns(),a=this.A(this.act.r,this.act.c),st=this.st[a]||{};
+    if(c==='s')return this.applySt('s',!st.s);
+    if(c==='grow'||c==='shrink'){const L=[9,10,11,12,14,16,18,20,24,28],i=L.indexOf(st.size||11);return this.applySt('size',L[Math.max(0,Math.min(L.length-1,i+(c==='grow'?1:-1)))]);}
+    if(c==='vt'||c==='vm'||c==='vb')return this.applySt('va',{vt:'top',vm:'middle',vb:'bottom'}[c]);
+    if(c==='indm'||c==='indl')return this.applySt('ind',Math.max(0,Math.min(5,(st.ind||0)+(c==='indm'?1:-1)))||null);
+    if(c.startsWith('as_'))return this.insertFn(c.slice(3),true);
+    if(c.startsWith('fn_'))return this.insertFn(c.slice(3),false);
+    if(c==='copy'||c==='cut'){const g=[];for(let r=s.r1;r<=s.r2;r++){const row=[];for(let k=s.c1;k<=s.c2;k++){const x=this.A(r,k);row.push({v:this.cells[x],fm:this.fm[x],st:this.st[x]&&JSON.parse(JSON.stringify(this.st[x]))});}g.push(row);}
+      this.clip={s,g,cut:c==='cut'};this.render();this.status();this.host.focus({preventScroll:true});this.say(c==='cut'?'נגזר. בחרו תא יעד ולחצו <b>הדבקה</b>.':'הועתק. בחרו תא יעד ולחצו <b>הדבקה</b>.');return;}
+    if(c==='paste'){const C=this.clip;if(!C)return this.say('קודם מעתיקים: סמנו תאים ולחצו <b>העתקה</b>.');if(!this.f.edit)return this.say('הגיליון הזה לקריאה בלבד.');this.snap();
+      const H=C.g.length,W=C.g[0].length,h=Math.max(H,s.r2-s.r1+1),w=Math.max(W,s.c2-s.c1+1);
+      if(C.cut)for(let r=C.s.r1;r<=C.s.r2;r++)for(let k=C.s.c1;k<=C.s.c2;k++){const x=this.A(r,k);delete this.cells[x];delete this.fm[x];delete this.st[x];}
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){const r=s.r1+y,k=s.c1+x;if(!this.inb(r,k))continue;const src=C.g[y%H][x%W],to=this.A(r,k);
+        const v=C.cut?src.v:this.shiftF(src.v,k-(C.s.c1+x%W),r-(C.s.r1+y%H));if(v===undefined)delete this.cells[to];else this.cells[to]=v;
+        if(src.fm)this.fm[to]=Object.assign({},src.fm);else delete this.fm[to];if(src.st)this.st[to]=JSON.parse(JSON.stringify(src.st));else delete this.st[to];}
+      if(C.cut)this.clip=null;return this.done('paste',{sel:s});}
+    if(c==='filld'||c==='filll'){const down=c==='filld';if(down?s.r2===s.r1:s.c2===s.c1)return this.say('סמנו את תא המקור ואת התאים שאליהם ממלאים, ואז <b>מילוי</b>.');
+      this.fill(down?{r1:s.r1,r2:s.r1,c1:s.c1,c2:s.c2}:{r1:s.r1,r2:s.r2,c1:s.c1,c2:s.c1},Object.assign({dir:down?'down':'left'},s));return;}
+    if(c.startsWith('clr_')){this.closePop();this.snap();const k=c.slice(4);this.eachSel(x=>{if(k!=='fmt')delete this.cells[x];if(k!=='val'){delete this.fm[x];delete this.st[x];}});return this.done('clear');}
+    if(c.startsWith('cf_')){this.closePop();const k=c.slice(3);if(k==='clr'){this.snap();this.cf=[];return this.done('cf');}
+      if(s.r1===s.r2&&s.c1===s.c2)return this.say('קודם מסמנים טווח של מספרים.');
+      if(k==='bar'||k==='scale'){this.snap();this.cf.push({t:k,s});return this.done('cf');}
+      return this.ask('עיצוב מותנה',{gt:'תאים שגדולים מ:',lt:'תאים שקטנים מ:',eq:'תאים ששווים ל:'}[k],'',v=>{const x=parseFloat(String(v).replace(/,/g,''));if(isNaN(x))return;this.snap();this.cf.push({t:k,s,x});this.done('cf');});}
+    if(c.startsWith('tbl_')){this.closePop();if(s.r1===s.r2)return this.say('קודם מסמנים את הטבלה, כולל שורת הכותרת.');this.snap();const [hd,band]={blue:['#4472c4','#d9e1f2'],green:['#548235','#e2efda'],orange:['#c65911','#fce4d6'],gray:['#595959','#ededed']}[c.slice(4)];
+      this.eachSel((x,r)=>{const o=this.st[x]=this.st[x]||{};const head=r===s.r1;o.bg=head?hd:(r-s.r1)%2?band:'#ffffff';o.color=head?'#ffffff':o.color==='#ffffff'?null:o.color;if(head)o.b=true;o.bd={b:1,t:1};});return this.done('style',{sel:s});}
+    if(c.startsWith('cs_')){this.closePop();this.snap();const P={normal:{},good:{bg:'#c6efce',color:'#006100'},bad:{bg:'#ffc7ce',color:'#9c0006'},neutral:{bg:'#ffeb9c',color:'#9c5700'},head:{b:true,color:'#1f3864',size:14,bd:{b:2}},total:{b:true,bd:{t:1,b:3}},input:{bg:'#ffcc99',color:'#3f3f76'}}[c.slice(3)];
+      this.eachSel(x=>this.st[x]=JSON.parse(JSON.stringify(P)));return this.done('style',{sel:s});}
+    if(c==='autow'){this.closePop();for(let k=s.c1;k<=s.c2;k++)this.autofit(k);return;}
+    if(c==='widthd'){this.closePop();return this.widthDlg();}
+    if(c==='rowup'||c==='rowdn'){this.closePop();this.snap();for(let r=s.r1;r<=s.r2;r++)this.rowH[r]=Math.max(20,Math.min(90,this.rowH[r]+(c==='rowup'?8:-8)));return this.done('resize');}}
+});
 
 /* ---------- lesson 4: functions inside FSheet ----------
    evalF with the full function set of xlfn.js, range pointing by drag, one coloured box per range,
@@ -2988,8 +3138,9 @@ function fnTask(id,X,tasks,opt){opt=opt||{};let done={},hintOn={};const S=$('#'+
       done[t.k]=1;say('⏭ '+(typeof t.msg==='function'?t.msg({a:t.ans[0][0],raw:xs.cells[t.ans[0][0]]},xs):t.msg||''));draw();});
     bidiFix(T);};
   const host=$('#'+id+'-sheet');
-  const nc=Math.max(...X.rows.map(r=>r.length),X.nc||0),base=Array.from({length:nc},(_,i)=>X.colW[i]||86),k=Math.min(1.35,748/base.reduce((p,q)=>p+q,0));
-  X=Object.assign({},X,{feat:Object.assign({ribbon:false,fc:false},X.feat),colW:base.map(v=>Math.floor(v*k)),rowH:X.rows.map(()=>Math.max(31,Math.min(44,Math.floor(440/X.rows.length)))),fitCols:false});
+  const nc=Math.max(...X.rows.map(r=>r.length),X.nc||0),base=Array.from({length:nc},(_,i)=>X.colW[i]||86),k=Math.min(1.35,(host.clientWidth||960)*.94/base.reduce((p,q)=>p+q,0));
+  X=Object.assign({},X,{feat:Object.assign({ribbon:true,fc:true,view:true},X.feat),colW:base.map(v=>Math.floor(v*k)),rowH:X.rows.map(()=>Math.max(28,Math.min(38,Math.floor(340/X.rows.length))))});
+  X.rows=X.rows.concat(Array.from({length:8},()=>[])); /* empty rows below, as in Excel */
   xs=new FSheet(host,Object.assign({file:'שכר עובדים.xlsx',sheet:'עובדים'},X,{say,onEvent:(type,i,x)=>{
     if(opt.react){const h=opt.react(type,i,x);if(h)say(h);}
     tasks.forEach(t=>{if(!done[t.k]&&t.test(type,i,x)){done[t.k]=1;if(t.msg)say(typeof t.msg==='function'?t.msg(i,x):t.msg);}});draw();}}));
