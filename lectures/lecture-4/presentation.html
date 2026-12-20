@@ -936,9 +936,10 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .tasks .hb{display:flex;gap:6px;margin-top:4px}.tasks .hb button{font-size:13px;padding:2px 10px;border-radius:999px;background:#eef1f6;color:var(--ink)}
 .tasks .hx{font-size:14px;background:#fff7e0;border-radius:8px;padding:4px 8px;margin-top:4px;display:none;color:var(--ink)}.tasks .hx.open{display:block}
 
-#s-fdef .rdefs{zoom:1.32}
+#s-fdef .rdefs{zoom:1.12}
 .fninl{zoom:1.2}
 #cntst,#aifst{zoom:1}
+#ifst{zoom:1.11}
 #s-eff .effg{zoom:1.18}
 #s-sec3 .fcards{zoom:1.3}
 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px;font-size:19px}
@@ -954,6 +955,31 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 #s-sec5 .steps4,#s-method2 .steps4{zoom:1.15}
 .qR .opt .f,.solp .f,.claims .f{white-space:normal;overflow-wrap:anywhere}
 .qtab .qfs{zoom:1.15}
+
+/* lesson 4 review: practice slides */
+.tg3{grid-template-columns:372px 1fr;gap:18px}
+.tg3 .tcolR{gap:8px}
+.tg3 .tcolR .rule>b{font-size:23px}
+.tg3 .tcolR .rule>span{font-size:16.5px;line-height:1.5}
+.tg3 .tasks li{font-size:16px;line-height:1.4;padding:6px 11px}
+.tg3 .msmsg{font-size:16px}
+.tg3 .fs .fgrid{font-size:16px}
+#s-ctraps .tcolR .rule>span{font-size:15px;line-height:1.45}
+/* panel slides: the footer tag would sit on the panel */
+#s-agg .tagc,#s-cstory .tagc,#s-istory .tagc,#s-aifp .tagc{display:none}
+.fntabs button{font-family:inherit}
+/* dark slide, white cards: keep the text dark */
+#s-eff .effi{color:#16213a}
+#s-eff .effi .f{color:#185c37;background:#e8f5ee;opacity:1}
+#s-eff .effi .bt button{color:#16213a;opacity:1;border:1.5px solid #c9d2e0}
+/* cell badges sit beside the value, never on it */
+.fnr span .bd{top:calc(50% - 8px);bottom:auto}
+.fnr span.n .bd,.fnr span:not(.n) .bd{left:3px;right:auto}
+/* long formulas break only between arguments */
+.qR .opt .f,.solp .f,.claims .f{white-space:normal;overflow-wrap:normal;word-break:normal}
+.fsv.part{background:#eef4ff;color:#16213a}
+.fsv b.hl{background:#ffe08a;border-radius:5px;padding:0 6px}
+.tg3 .tcolR .rule>span{font-size:15.5px;line-height:1.45}.tg3 .tcolR{gap:6px}
 
 </style>
 </head>
@@ -1068,7 +1094,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 
 <section class="slide dark" id="s-midB" data-title="סיכום ביניים: פונקציות בסיס" data-part="b">
   <div class="whisper">סיכום ביניים</div>
-  <div class="big" style="margin-top:8px;line-height:1.4;font-size:38px"><span class="line st">🧮 <span class="ltr">=שם(טווח)</span>. הנקודתיים פירושם ״עד״.</span><span class="line st">➕ SUM סכום · AVERAGE ממוצע · MIN הקטן · MAX הגדול.</span><span class="line st">🙈 טקסט ותאים ריקים לא נכנסים, גם לא למכנה של הממוצע. 0 כן נכנס.</span><span class="line st">✂️ בלי חיבור ידני, ובלי $ כשאין גרירה.</span></div>
+  <div class="big" style="margin-top:8px;line-height:1.4;font-size:38px"><span class="line st">🧮 <bdi dir="ltr">=SUM(<bdi>טווח</bdi>)</bdi>. הנקודתיים פירושם ״עד״.</span><span class="line st">➕ SUM סכום · AVERAGE ממוצע · MIN הקטן · MAX הגדול.</span><span class="line st">🙈 טקסט ותאים ריקים לא נכנסים, גם לא למכנה של הממוצע. 0 כן נכנס.</span><span class="line st">✂️ בלי חיבור ידני, ובלי $ כשאין גרירה.</span></div>
   <div class="tagc g">סוף חלק ב</div>
 </section>
 
@@ -1187,12 +1213,12 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 <section class="slide dark" id="s-anct" data-title="סיכום: איפה שמים $" data-part="f" style="padding-top:40px">
   <div class="big" style="font-size:44px">סיכום חלק ה: <span class="grn">שאלה אחת לכל הפניה</span></div>
   <div class="rules7">
-    <div class="r7 st"><i>1</i>אין גרירה? <b>אין $</b>. גם לא בטווח של SUM.</div>
-    <div class="r7 st"><i>2</i>גוררים למטה, ותא העזר צריך להישאר: <b class="ltr">G$1</b>.</div>
-    <div class="r7 st"><i>3</i>גוררים הצידה, ותא העזר צריך להישאר: <b class="ltr">$G1</b>.</div>
-    <div class="r7 st"><i>4</i>גוררים לשני הכיוונים, ותא העזר אחד לכל הטבלה: <b class="ltr">$G$1</b>.</div>
-    <div class="r7 st"><i>5</i>טבלה עם כותרות לשני הכיוונים: <b class="ltr">$B2</b> לכותרות השורות, <b class="ltr">C$1</b> לכותרות העמודות.</div>
-    <div class="r7 st"><i>6</i>ההפניה לנתון עצמו (העלות, המחיר) נשארת <b>יחסית</b>: כל תא מחשב את השורה שלו.</div>
+    <div class="r7 st"><i>1</i><span>אין גרירה? <b>אין $</b>. גם לא בטווח של SUM.</span></div>
+    <div class="r7 st"><i>2</i><span>גוררים למטה, ותא העזר צריך להישאר: <b class="ltr">G$1</b>.</span></div>
+    <div class="r7 st"><i>3</i><span>גוררים הצידה, ותא העזר צריך להישאר: <b class="ltr">$G1</b>.</span></div>
+    <div class="r7 st"><i>4</i><span>גוררים לשני הכיוונים, ותא העזר אחד לכל הטבלה: <b class="ltr">$G$1</b>.</span></div>
+    <div class="r7 st"><i>5</i><span>טבלה עם כותרות לשני הכיוונים: <b class="ltr">$B2</b> לכותרות השורות, <b class="ltr">C$1</b> לכותרות העמודות.</span></div>
+    <div class="r7 st"><i>6</i><span>ההפניה לנתון עצמו (העלות, המחיר) נשארת <b>יחסית</b>: כל תא מחשב את השורה שלו.</span></div>
   </div>
   <div class="tagc g">סוף חלק ה</div>
 </section>
@@ -2412,9 +2438,9 @@ function funStory(host,o){
   if(crt)ST.push({t:'התנאי',say:crCell?`התנאי כתוב בתא העזר <b class="ltr" style="color:${FN_COL.crit}">${A(crCell.c,crCell.r)}</b>: <b class="ltr">${esc(crTxt)}</b>. Excel קורא אותו כך: <b>${esc(cr.say)}</b>.`+(/^[<>]/.test(crTxt)?' הסימן נמצא בתוך התא, לפני המספר.':(typeof vAt(crCell.c,crCell.r)==='number'?' בלי סימן לפני המספר, התנאי הוא ״שווה ל״ בלבד.':'')):`התנאי כתוב בתוך הנוסחה, במירכאות: <b class="ltr">${esc(crt.txt)}</b>. Excel קורא אותו כך: <b>${esc(cr.say)}</b>.`,rng:1,crit:1});
   ST.push({t:isCnt||isAgg?'מה נכנס':'בדיקה, תא אחרי תא',say:isCnt?`כל תא מקבל תווית: מספר, טקסט או ריק. ${nm} ${n==='COUNT'?'סופרת רק את המספרים':n==='COUNTA'?'סופרת את כל מה שאינו ריק':'סופרת רק את הריקים'}: ✓ נספר, ✗ לא נספר.`:isAgg?`רק תאים עם מספר נכנסים לחישוב (✓). טקסט ותאים ריקים מדולגים (✗)`+(n==='AVERAGE'?', ולכן הם גם לא נכנסים למכנה של הממוצע.':'.'):`Excel בודק כל תא בטווח מול התנאי ״${esc(cr.say)}״: ✓ עומד, ✗ לא עומד. ${hits.length} תאים עומדים בתנאי.`,rng:1,crit:!!crt,check:1});
   if(avg||n==='AVERAGEIF'||n==='SUMIF')ST.push({t:avg?'הטווח לחישוב':'מחשבים על אותו טווח',say:avg?`עכשיו עוברים לחלק השלישי, <b class="ltr" style="color:${FN_COL.avg}">${esc(avg.txt)}</b>. מכל שורה שעמדה בתנאי לוקחים את הערך שבעמודה הזו: ${avgHits.map(p=>`<span class="ltr">${XL.fmtN(vAt(p.c,p.r))}</span>`).join(', ')||'אין אף ערך'}.`:`אין חלק שלישי, ולכן ${n==='AVERAGEIF'?'הממוצע':'הסכום'} מחושב על הערכים שעמדו בתנאי עצמם: ${avgHits.map(p=>`<span class="ltr">${XL.fmtN(vAt(p.c,p.r))}</span>`).join(', ')}. זה מתאים כשהתנאי והחישוב באותה עמודה.`,rng:1,crit:1,check:1,avg:1});
-  ST.push({t:'התוצאה',say:calc+(o.at?`. התוצאה מוצגת בתא <span class="ltr">${o.at}</span>.`:'')+verdict,rng:1,crit:!!crt,check:1,avg:!!(avg||n==='AVERAGEIF'||n==='SUMIF'),res:1});
+  ST.push({t:'התוצאה',say:calc+(o.at?`. התוצאה מוצגת בתא <span class="ltr">${o.at}</span>.`:'')+verdict+(o.tail||''),rng:1,crit:!!crt,check:1,avg:!!(avg||n==='AVERAGEIF'||n==='SUMIF'),res:1});
   /* geometry */
-  const W=(o.colW||Array(nc).fill(84)).map(w=>Math.round(w*1.25)),RH=36,HH=0,tw=W.reduce((a,b)=>a+b,0);
+  const W=(o.colW||Array(nc).fill(84)).map((w,i)=>{const b=Math.round(w*1.25),c=C0+i;return c>=rng.c1&&c<=rng.c2?Math.max(b,isCnt?132:100):b;}),RH=36,HH=0,tw=W.reduce((a,b)=>a+b,0);
   const xOf=c=>W.slice(0,c-C0).reduce((a,b)=>a+b,0),yOf=r=>(r-R0)*RH;
   const box=(c1,r1,c2,r2,cls,col)=>`<div class="fnbx ${cls}" style="right:${xOf(c1)}px;top:${yOf(r1)}px;width:${xOf(c2+1)-xOf(c1)}px;height:${(r2-r1+1)*RH}px;--bc:${col}"></div>`;
   const atP=o.at?A2RC(o.at):null;
@@ -2528,7 +2554,7 @@ const T12=fsQ('B',60,[['שם','עיר מגורים','שכר חודשי (₪)'],[
 const T13=fsQ('B',130,[['שם העובד','מחלקה','שכר (₪)','','תאי עזר:'],['נועם','מכירות',9500,'','מכירות'],['ליאת','כספים',12000,'','>10000'],['אורי','מכירות',11000],['שירה','שיווק',10000],['גל','מכירות',8500],['עדי','כספים',13500],['יעל','שיווק',9000]],[70,70,70,24,80],{st:Object.assign(hdrSt('B',130,3),{'F130':{b:true},'F131:F132':{bg:'#fff2cc'}})});
 const T14=fsQ('B',120,[['שם הסטודנט','מסלול','ציון','','תאי עזר:'],['אלה','מימון',82,'','מימון'],['בר','שיווק',64,'','>=70'],['גיא','מימון',75],['דורין','חשבונאות',91],['הראל','מימון',68],['ורד','שיווק',70],['זיו','חשבונאות',66]],[80,80,56,24,80],{st:Object.assign(hdrSt('B',120,3),{'F120':{b:true},'F121:F122':{bg:'#fff2cc'}})});
 const T15=fsQ('B',140,[['שם העובד','מחלקה','שנות ותק','','תאי עזר:'],['אסף','תפעול',7,'','תפעול'],['בתיה','כספים',3,'','<5'],['גדי','תפעול',12],['דליה','תפעול',4],['הלל','כספים',9],['ורד','שיווק',2],['זהבה','תפעול',8]],[70,70,64,24,80],{st:Object.assign(hdrSt('B',140,3),{'F140':{b:true},'F141:F142':{bg:'#fff2cc'}})});
-const T16=fsQ('B',151,[['סוג המוצר','ציון טעימה','','','ממוצע הציונים בענף'],['תה ירוק',8,'','',4.8],['תה שחור',9],['חליטת נענע',4],['תה פירות',2],['צמחי מרפא',7],['קמומיל',6],['רויבוס',3.4],[],['מוצרים מעל הממוצע','']],[110,70,24,24,110],{st:Object.assign(hdrSt('B',151,2),{'F151':{b:true,wrap:true},'F152':{bg:'#fff2cc'},'C160':{bg:'#ffe08a'},'B160':{b:true}})});
+const T16=fsQ('B',151,[['סוג המוצר','ציון טעימה','','','ממוצע הציונים בענף'],['תה ירוק',8,'','',4.8],['תה שחור',9],['חליטת נענע',4],['תה פירות',2],['צמחי מרפא',7],['קמומיל',6],['רויבוס',3.4],[],['מוצרים מעל הממוצע','']],[170,70,24,24,110],{st:Object.assign(hdrSt('B',151,2),{'F151':{b:true,wrap:true},'F152':{bg:'#fff2cc'},'C160':{bg:'#ffe08a'},'B160':{b:true}})});
 const T17=fsQ('B',146,[['שם','מגדר','שכר (₪)','','תאי עזר:'],['הילה','אישה',21000,'','אישה'],['רוית','אישה',18000,'','גבר'],['ירון','גבר',26000,'',''],['רותם','אישה',24000,'',''],['אופיר','גבר',19000],['אור','גבר',15000],['שובל','אישה',13000]],[62,62,70,24,90],{st:Object.assign(hdrSt('B',146,3),{'F146':{b:true},'F147:F148':{bg:'#fff2cc'},'F150':{bg:'#ffe08a'}})});
 const T18=fsQ('B',80,[['מוצר','רבעון 1','רבעון 2','רבעון 3','','שיעור העלייה'],['קמח',1200,1250,1300,'',0.06],['סוכר',800,820,860],['שמן',1500,1480,1520],[],[],['מוצר','רבעון 1','רבעון 2','רבעון 3'],['קמח','','',''],['סוכר','','',''],['שמן','','','']],[60,72,72,72,24,90],{fm:{'G81':{t:'pct',dec:0}},st:Object.assign(hdrSt('B',80,4),hdrSt('B',86,4),{'G80':{b:true},'G81':{bg:'#fff2cc'},'C87:E89':{bg:'#ffe08a'}})});
 const T19=fsQ('B',50,[['פריט','מחיר (₪)','סכום ההנחה (₪)','','','שיעור ההנחה'],['כיסא',400,'','','',0.15],['שולחן',1200,''],['מדף',350,''],['מנורה',180,''],['שטיח',900,'']],[64,70,96,24,24,90],{fm:{'G51':{t:'pct',dec:0}},st:Object.assign(hdrSt('B',50,3),{'G50':{b:true},'G51':{bg:'#fff2cc'},'D51:D55':{bg:'#ffe08a'}})});
@@ -2693,17 +2719,25 @@ $('#gwrap').innerHTML=gk.map(k=>`<button class="gitem" data-k="${k}">${G[k].h}<d
 
 
 /* ---------- animated function walk-throughs, derived from each question's checks and options ---------- */
+function compoundLine(c,parts,vals,n){let k=0;const num=v=>XL.fmtN(Math.round(v*100)/100);
+  const src=c.f.slice(1);let shown='',calc='',last=0;parts.forEach((p,i)=>{const at=src.indexOf(p,last),op=src.slice(last,at).replace(/-/g,' − ').replace(/\+/g,' + ').replace(/\//g,' / ').replace(/\*/g,' × ');
+    shown+=op+(i===n?'<b class="hl">'+num(vals[i])+'</b>':num(vals[i]));calc+=src.slice(last,at)+'('+vals[i]+')';last=at+p.length;});
+  const r=Function('return '+calc)(),ok=Math.abs(r-c.v)<1e-6;
+  return `<div class="fsv part">בביטוי המלא: <b class="ltr">${shown} = ${num(r)}</b>. הטענה: <b class="ltr">${num(c.v)}</b>, ולכן היא <b>${ok?'נכונה':'שגויה'}</b>.</div>`;}
 function storyList(q){const o=[];if(!q.fs)return o;
   (q.fstory||[]).forEach(t=>o.push({label:t.label,f:t.f}));
   (q.chk||[]).forEach((c,k)=>{if(!c||!c.f)return;const L='טענה '+(k+1);
     if(fnParse(c.f)){const t={label:L,f:c.f};if(c.v!==undefined)t.claim=c.v;if(c.err){t.claim='ERR';t.claimSay='הודעת שגיאה';}o.push(t);
-      if(c.eq)o.push({label:L+' · עם החלק השלישי',f:c.eq});}
-    else (c.f.match(/[A-Z]+\([^()]*\)/g)||[]).forEach(p=>o.push({label:L+' · '+p.replace(/\(.*/,''),f:'='+p,part:1}));});
+      if(c.eq){const e=fnEval(q.fs.rows,q.fs.c0,q.fs.r0,c.f);if(e.err)o[o.length-1].tail=`<div class="fsv F">הטענה: די בנוסחה הזו, בלי החלק השלישי. התוצאה: <b class="ltr">${e.err}</b>. לכן הטענה <b>שגויה</b>.</div>`;
+        o.push({label:L+' · עם החלק השלישי',f:c.eq});}}
+    else{const parts=c.f.match(/[A-Z]+\([^()]*\)/g)||[];const vals=parts.map(p=>fnEval(q.fs.rows,q.fs.c0,q.fs.r0,'='+p).v);
+      parts.forEach((p,n)=>o.push({label:L+' · '+p.replace(/\(.*/,''),f:'='+p,part:1,tail:compoundLine(c,parts,vals,n)}));}
+  });
   return o;}
 let STX=null;
 function openStory(qi,t){const q=Q[qi];$('#sttitle').textContent='שאלה '+(qi+1)+' · '+t.label;$('#stsub').textContent=t.f;
   const host=$('#sthost');host.innerHTML='';$('#stov').classList.add('open');
-  STX=funStory(host,{rows:q.fs.rows,c0:q.fs.c0,r0:q.fs.r0,colW:q.fs.colW,formula:t.f,fmt:q.fmt,file:'שאלה '+(qi+1)+'.xlsx',claim:t.claim,claimSay:t.claimSay,
+  STX=funStory(host,{rows:q.fs.rows,c0:q.fs.c0,r0:q.fs.r0,colW:q.fs.colW,formula:t.f,fmt:q.fmt,file:'שאלה '+(qi+1)+'.xlsx',claim:t.claim,claimSay:t.claimSay,tail:t.tail,
     onTry:()=>{$('#stov').classList.remove('open');openQLab(qi);}});
   bidiFix(host);
   const bx=$('#stov .stbox');bx.style.zoom=1;bx.style.zoom=Math.min(1.25,innerWidth*.96/bx.offsetWidth,innerHeight*.94/bx.offsetHeight).toFixed(3);}
@@ -2776,6 +2810,14 @@ $$('.qslide').forEach((s,i)=>{const q=Q[i];
 
 /* shrink long questions to fit (after tables exist) */
 document.querySelectorAll('.qL').forEach(e=>{if(e.scrollHeight>e.clientHeight+2)e.classList.add('sm');if(e.scrollHeight>e.clientHeight+2)e.classList.add('xs');});
+
+document.querySelectorAll('.qR .opt .f,.solp .f,.claims .f').forEach(e=>{e.innerHTML=esc(e.textContent).replace(/([,+*\/]|\)-)/g,'$1<wbr>');});
+/* grow each question until it fills the slide, never past the footer tag */
+function fitQ(s){const g=s.querySelector('.qgrid');if(!g)return;const limit=s.querySelector('.tagc').getBoundingClientRect().top-6,R=s.getBoundingClientRect();
+  const fits=()=>[...g.querySelectorAll('.qL *,.qR *')].every(e=>{const r=e.getBoundingClientRect();return !r.height||(r.bottom<=limit&&r.left>=R.left+4&&r.right<=R.right-4);})
+    &&[...g.querySelectorAll('.qtab,.qcl,.qtw')].every(e=>e.scrollWidth<=e.clientWidth+2);
+  for(let z=1.4;z>=0.999;z-=0.04){g.style.zoom=z.toFixed(2);if(fits())return;}g.style.zoom=1;}
+setTimeout(()=>$$('.qslide').forEach(s=>{hooks[s.id]=()=>{fitQ(s);setTimeout(()=>fitQ(s),650);};if(s.classList.contains('active'))fitQ(s);}),0);
 
 /* ---------- navigation ---------- */
 const stage=$('#stage');let slides=$$('.slide',stage);let cur=0;
@@ -2894,6 +2936,7 @@ function fnTask(id,X,tasks,opt){opt=opt||{};let done={},hintOn={};const S=$('#'+
       done[t.k]=1;say('⏭ '+(typeof t.msg==='function'?t.msg({a:t.ans[0][0],raw:xs.cells[t.ans[0][0]]},xs):t.msg||''));draw();});
     bidiFix(T);};
   const host=$('#'+id+'-sheet');
+  X=Object.assign({},X,{feat:Object.assign({ribbon:false,fc:false},X.feat),colW:X.colW.map(w=>Math.round(w*1.2)),rowH:[40]});
   xs=new FSheet(host,Object.assign({file:'שכר עובדים.xlsx',sheet:'עובדים'},X,{say,onEvent:(type,i,x)=>{
     if(opt.react){const h=opt.react(type,i,x);if(h)say(h);}
     tasks.forEach(t=>{if(!done[t.k]&&t.test(type,i,x)){done[t.k]=1;if(t.msg)say(typeof t.msg==='function'?t.msg(i,x):t.msg);}});draw();}}));
@@ -3034,6 +3077,9 @@ const refit=()=>Object.values(FSX).forEach(x=>{x.padR=0;x.padC=0;x.reset();x.fit
 slides=$$('.slide',stage);
 const si=slides.findIndex(s=>s.id===(location.hash||'').slice(1));show(si>=0?si:0);
 addEventListener('beforeprint',()=>{$$('.st').forEach(s=>s.classList.add('show'));Object.values(printers).forEach(f=>f());});
+
+/* a formula template with Hebrew argument names still reads left to right */
+$$('.tcolR .rule>b').forEach(b=>{const t=b.textContent.trim();if(t[0]!=='=')return;b.dir='ltr';b.style.textAlign='right';b.innerHTML=esc(t).replace(/[\u0590-\u05FF][\u0590-\u05FF ״׳]*[\u0590-\u05FF]|[\u0590-\u05FF]/g,'<bdi>$&</bdi>');});
 
 </script>
 </body>
