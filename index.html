@@ -7,6 +7,8 @@
 <title>ניתוח מידע עסקי ממוחשב | אתר הקורס</title>
 <meta name="description" content="אתר הקורס ניתוח מידע עסקי ממוחשב: חוברת התרגילים והפתרונות, מצגות אינטראקטיביות, קבצי Excel, סיכומים והקלטות של כל מפגש.">
 <link rel="stylesheet" href="assets/fonts.css">
+<script>/* theme before first paint: the saved choice, otherwise the device setting */
+(function(){var t;try{t=JSON.parse(localStorage.getItem('cba2027a:theme'))}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
 <style>
 :root{--ink:#16213a;--ink2:#2a3858;--mut:#5d6a86;--paper:#f6f2ea;--card:#fff;--line:#e4dccd;--coral:#ff6a4d;--coral2:#ff8f5a;--navy:#0f1b33;--navy2:#1b2d55;--asset:#0f9d90;--liab:#6d4df2;--eq:#e8960c}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -113,6 +115,7 @@ footer{margin-top:60px;background:var(--navy);color:#c8d4f2;padding:40px 0}
 }
 </style>
 <link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/modern.css?v=1">
 </head>
 <body>
 
@@ -411,6 +414,7 @@ Object.keys(RECORDINGS).forEach(function(id){
   box.innerHTML='<iframe src="'+toEmbed(u)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="הקלטת השיעור"></iframe>';
 });
 </script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
+<script src="assets/modern.js?v=1"></script>
 </body>
 </html>

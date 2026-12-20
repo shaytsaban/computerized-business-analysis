@@ -219,23 +219,37 @@ function paint(){
   var t=all?Math.round(100*got/all):0;meRing.style.setProperty('--p',t);meRing.firstChild.textContent=t+'%'}
 paint();
 
-/* ---------- a small live formula in the hero ---------- */
+/* ---------- a small live sheet in the hero: pick a function, click a number ---------- */
 var heroWrap=$('.hero .wrap');
 if(heroWrap){
-  var mini=el('div','mini'),V=[120,85,140,95];
-  mini.setAttribute('aria-hidden','true');
-  mini.innerHTML='<div class="fx"><i>fx</i><span></span></div>'+V.concat(['']).map(function(v,i){return '<div class="r"><span>'+(i+1)+'</span><span></span><span>'+v+'</span></div>'}).join('');
+  var V=[120,85,140,95];
+  var F=[
+    ['SUM','=SUM(B1:B4)','מחברת את כל המספרים בטווח.',function(){return V.reduce(function(a,b){return a+b},0)}],
+    ['AVERAGE','=AVERAGE(B1:B4)','ממוצע: הסכום חלקי כמות המספרים.',function(){return Math.round(V.reduce(function(a,b){return a+b},0)/V.length*100)/100}],
+    ['MAX','=MAX(B1:B4)','המספר הגדול ביותר בטווח.',function(){return Math.max.apply(null,V)}],
+    ['MIN','=MIN(B1:B4)','המספר הקטן ביותר בטווח.',function(){return Math.min.apply(null,V)}],
+    ['COUNTIF','=COUNTIF(B1:B4,">100")','סופרת כמה תאים עומדים בתנאי, כאן: מעל 100.',function(){return V.filter(function(v){return v>100}).length}]];
+  var mini=el('div','mini',
+    '<div class="fx"><i>fx</i><span></span></div>'+
+    V.map(function(v,i){return '<div class="r"><span>'+(i+1)+'</span><span></span><button type="button" title="לחיצה מוסיפה 10" aria-label="תא B'+(i+1)+', לחיצה מוסיפה 10">'+v+'</button></div>'}).join('')+
+    '<div class="r"><span>5</span><span></span><output></output></div>'+
+    '<div class="chips">'+F.map(function(f,i){return '<button type="button" data-f="'+i+'">'+f[0]+'</button>'}).join('')+'</div>'+
+    '<p class="def"></p><p class="try">לחצו על מספר או על פונקציה</p>');
   heroWrap.appendChild(mini);
-  var fx=$('.fx span',mini),cells=$$('.r span:last-child',mini),out=cells[4];
-  var F=[['=SUM(B1:B4)','440'],['=AVERAGE(B1:B4)','110'],['=MAX(B1:B4)','140'],['=COUNTIF(B1:B4,">100")','2']];
-  if(calm){fx.textContent=F[0][0];out.textContent=F[0][1];out.className='res'}
-  else (function run(k){
-    var f=F[k%F.length],i=0;out.textContent='';out.className='';cells.slice(0,4).forEach(function(c){c.className=''});
-    var type=setInterval(function(){
-      fx.textContent=f[0].slice(0,++i);
-      if(i>=f[0].length){clearInterval(type);cells.slice(0,4).forEach(function(c){c.className='hl'});
-        setTimeout(function(){out.textContent=f[1];out.className='res'},600);
-        setTimeout(function(){run(k+1)},3400)}},85)})(0)}
+  var fx=$('.fx span',mini),cells=$$('.r>button',mini),out=$('output',mini),def=$('.def',mini),chips=$$('.chips button',mini),cur=0,typeT=0,nextT=0,mine=false;
+  var result=function(){out.textContent=F[cur][3]();out.className='res'};
+  var run=function(k,now){
+    clearInterval(typeT);clearTimeout(nextT);cur=k%F.length;var f=F[cur],i=0;
+    chips.forEach(function(c,j){c.setAttribute('aria-pressed',j===cur)});def.textContent=f[2];
+    out.textContent='';out.className='';cells.forEach(function(c){c.className=''});
+    var finish=function(){cells.forEach(function(c){c.className='hl'});
+      nextT=setTimeout(function(){result();if(!mine)nextT=setTimeout(function(){run(cur+1)},3400)},now?120:600)};
+    if(calm||now){fx.textContent=f[1];finish();return}
+    typeT=setInterval(function(){fx.textContent=f[1].slice(0,++i);if(i>=f[1].length){clearInterval(typeT);finish()}},70)};
+  chips.forEach(function(c,j){c.addEventListener('click',function(){mine=true;run(j)})});
+  cells.forEach(function(c,i){c.addEventListener('click',function(){
+    mine=true;V[i]=V[i]>=190?V[i]-150:V[i]+10;c.textContent=V[i];run(cur,true)})});
+  if(calm){mine=true}run(0)}
 
 /* ---------- scrolling ---------- */
 var bar=$('.bar',nav),ticking=false;
